@@ -10,6 +10,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.clock import utcnow
@@ -75,8 +76,12 @@ def create_user(db: Session, firm_id: uuid.UUID, actor: User, data: UserCreate) 
         password_hash=hash_password(data.password),
         role=data.role,
     )
-    db.add(user)
-    db.flush()
+    try:
+        with db.begin_nested():
+            db.add(user)
+            db.flush()
+    except IntegrityError:
+        raise EmailTaken from None
     record_audit(
         db,
         firm_id=firm_id,

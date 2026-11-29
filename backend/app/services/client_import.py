@@ -225,9 +225,9 @@ def import_clients(
             else:
                 report.issues_truncated = True
 
-        record_number = 1  # the header is row 1, like in a spreadsheet
+        record_number = reader.line_num  # physical spreadsheet-style row number (header included)
         for raw in reader:
-            record_number += 1
+            record_number = reader.line_num
             if not any(cell.strip() for cell in raw):
                 continue  # blank line: skipped, but the numbering above still counts it
             report.total_rows += 1
