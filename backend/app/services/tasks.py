@@ -368,7 +368,7 @@ def set_override(
     if len(reason) < 3:
         raise ValueError("Please give a reason for the new due date")
     before = task.due_date_override or schedule.due_date
-    if due_date == schedule.due_date and task.due_date_override is None:
+    if due_date == schedule.due_date:
         raise ValueError("That is already the scheduled due date")
     if task.due_date_override == due_date and task.override_reason == reason:
         return _to_out(task, schedule, ctype, client, firm_today(firm, now), firm.due_soon_days)
