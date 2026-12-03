@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 28 Oct 2026_
+_Last updated: 3 Dec 2026_
 
 ## How to resume in a new session
 Read this file, `docs/MVP_SPEC.md` and `docs/ARCHITECTURE.md`. Start PostgreSQL, run `cd backend && pytest`, and confirm it is green before changing anything.
@@ -74,7 +74,7 @@ Weeks 1 and 2 complete: foundation, auth, clients, CSV import, team management, 
 - Treated as a standalone multi-tenant product, separate from any single-firm tool.
 
 ## Known issues / limitations
-- **`minimatch` override (dev tooling).** A moderate-severity denial-of-service advisory (GHSA-g3hv-75wg-m249) was published against `minimatch` <11.0.1, which ESLint pulls in. It affects only the linter (dev-only, never shipped) and CI's `--audit-level=high` gate passed anyway, but I added `"overrides": {"minimatch": "^11.0.3"}` to `frontend/package.json`. Verified: audit clean, lint still catches errors, 124 tests and the build pass. ESLint declares the 10.x line, so this is a deliberate off-spec pairing; remove the override once ESLint depends on a fixed version. Do **not** run `npm audit fix --force`: it proposes installing eslint 4.0.0.
+- **Frontend dependency and test-runner fixes.** ESLint's dependency range requires `minimatch` 10.x, so `frontend/package.json` overrides it to `^11.0.8` to avoid known advisories affecting versions through 11.0.7. The lockfile was repaired after a dependency-merge conflict left invalid package entries; compatible audit fixes also updated `cross-spawn`. The test script runs with one worker because parallel Vitest workers intermittently timed out in resource-constrained Windows runs. Verified with a clean `npm ci`, lint, typecheck, 167 tests, build, and `npm audit`.
 - **Compliance catalog:** periods cannot be deleted yet (planned with T2.2, once tasks exist to protect); the generator's preview is not editable row by row (edit dates after saving); bulk *removal* of a type from many clients is not offered; there is no endpoint to purge demo data yet (deactivate it instead).
 - **Real deadlines are the firm's responsibility.** The product ships none. The UI asks for a source note and flags periods without one, but it cannot verify a date.
 - **CSV import:** UTF-8 only; matches duplicates on email only (re-importing rows that have no email creates them again); no export yet (formula-injection protection is required when it is built).
@@ -83,7 +83,7 @@ Weeks 1 and 2 complete: foundation, auth, clients, CSV import, team management, 
 - Starlette emits a deprecation warning about `httpx` in its TestClient. Harmless today.
 - A fresh virtualenv bundles `pip` 24.0, which `pip-audit` flags (12 advisories, all in pip itself). CI and the README now upgrade pip first.
 - This code was built in a temporary sandbox. Pull it into your own repo and re-run the suite there; the sandbox's Postgres had to be restarted between steps, so nothing here proves long-running stability.
-- **The CI workflow has not run on GitHub** (no access from here). I ran each of its commands locally from a fresh clone; the first real run may still surface environment differences.
+- **CI workflow repair (3 Dec 2026).** Recent GitHub runs failed before starting jobs because checkout/setup steps had been lost from the workflow, and pushes were filtered to `main` while the repository's default branch is `master`. Restored checkout/setup steps and corrected the branch trigger; verify the next GitHub Actions run after push.
 - Frontend has no create/edit client UI yet; the clients page is read-only by design for T1.4.
 - No browser-level (Playwright) test yet; UI behaviour is covered by jsdom tests with a mocked `fetch`, which cannot catch real cookie, CORS or proxy problems. A manual check against the real backend is still recommended.
 
