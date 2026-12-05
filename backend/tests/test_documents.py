@@ -26,6 +26,7 @@ from tests.tenancy import build_tenant
 
 # ===== Fixtures =====
 
+
 @pytest.fixture
 def tenant_a(db_session: Session, client: TestClient):
     """Single tenant for tests that don't need cross-firm isolation."""
@@ -109,6 +110,7 @@ def checklist_template(db_session: Session, tenant_a) -> ChecklistTemplate:
 
 
 # ===== Checklist Template Tests =====
+
 
 class TestChecklistTemplateCRUD:
     """Tests for checklist template CRUD operations."""
@@ -307,6 +309,7 @@ class TestChecklistTemplateCrossFirmIsolation:
 
 # ===== Document Request Tests =====
 
+
 class TestDocumentRequestCRUD:
     """Tests for document request CRUD operations."""
 
@@ -431,9 +434,7 @@ class TestDocumentRequestCRUD:
 
     def test_update_document_request_not_found(self, tenant_a):
         """Test updating non-existent request returns 404."""
-        response = tenant_a.api.patch(
-            f"/api/document-requests/{uuid4()}", json={"name": "New"}
-        )
+        response = tenant_a.api.patch(f"/api/document-requests/{uuid4()}", json={"name": "New"})
         assert response.status_code == 404
 
     def test_delete_document_request(self, tenant_a, task_a):
@@ -525,9 +526,7 @@ class TestDocumentRequestCrossFirmIsolation:
         )
         req_id = create_resp.json()[0]["id"]
 
-        response = tenants.b.api.patch(
-            f"/api/document-requests/{req_id}", json={"name": "Hacked"}
-        )
+        response = tenants.b.api.patch(f"/api/document-requests/{req_id}", json={"name": "Hacked"})
         assert response.status_code == 404
 
     def test_cannot_delete_other_firm_request(self, tenants, task_a_for_tenant_a):
@@ -543,6 +542,7 @@ class TestDocumentRequestCrossFirmIsolation:
 
 
 # ===== State Machine Tests =====
+
 
 class TestStateMachineTransitions:
     """Tests for document request state machine transitions."""
@@ -775,6 +775,7 @@ class TestStateMachineTransitions:
 
 # ===== File Upload Tests =====
 
+
 class TestFileUpload:
     """Tests for file upload functionality."""
 
@@ -929,6 +930,7 @@ class TestFileUpload:
 
 # ===== Upload Link Tests =====
 
+
 class TestUploadLinks:
     """Tests for upload link functionality."""
 
@@ -1048,6 +1050,7 @@ class TestUploadLinks:
 
 
 # ===== Public Upload Tests =====
+
 
 class TestPublicUpload:
     """Tests for public upload endpoints (no authentication)."""
@@ -1281,6 +1284,7 @@ class TestPublicUpload:
 
 # ===== Metrics Tests =====
 
+
 class TestMetrics:
     """Tests for metrics endpoints."""
 
@@ -1394,6 +1398,7 @@ class TestMetrics:
 
 
 # ===== Edge Case Tests =====
+
 
 class TestEdgeCases:
     """Tests for edge cases and error conditions."""
@@ -1548,6 +1553,7 @@ class TestEdgeCases:
 
 
 # ===== Database Constraint Tests =====
+
 
 class TestDatabaseConstraints:
     """Tests for database-level constraints."""
@@ -1817,6 +1823,7 @@ class TestDatabaseConstraints:
 
 # ===== Integration Tests =====
 
+
 class TestIntegration:
     """Integration tests combining multiple features."""
 
@@ -1935,6 +1942,7 @@ class TestIntegration:
 
         # Firm B creates their own task
         from app.models import ComplianceSchedule, ComplianceType
+
         ctype_b = ComplianceType(
             firm_id=tenants.b.firm.id, name="GST", frequency="monthly", code="gst"
         )
@@ -1991,6 +1999,7 @@ class TestIntegration:
 
 
 # ===== Mutation Testing Helpers =====
+
 
 class TestMutationTesting:
     """Tests designed to catch mutations in the code."""
@@ -2125,19 +2134,27 @@ class TestMutationTesting:
                 "json",
             ),
             ("GET", f"/api/document-requests/{req_id}/events", None, "json"),
-            ("POST", f"/api/document-requests/{req_id}/upload-url",
-             {
-                 "filename": "test.pdf",
-                 "content_type": "application/pdf",
-                 "size_bytes": 1024,
-             }, "form"),
-            ("POST", f"/api/document-requests/{req_id}/confirm-upload",
-             {
-                 "storage_key": "key",
-                 "filename": "test.pdf",
-                 "content_type": "application/pdf",
-                 "size_bytes": 1024,
-             }, "form"),
+            (
+                "POST",
+                f"/api/document-requests/{req_id}/upload-url",
+                {
+                    "filename": "test.pdf",
+                    "content_type": "application/pdf",
+                    "size_bytes": 1024,
+                },
+                "form",
+            ),
+            (
+                "POST",
+                f"/api/document-requests/{req_id}/confirm-upload",
+                {
+                    "storage_key": "key",
+                    "filename": "test.pdf",
+                    "content_type": "application/pdf",
+                    "size_bytes": 1024,
+                },
+                "form",
+            ),
         ]
 
         for method, endpoint, payload, payload_type in endpoints:
@@ -2246,6 +2263,7 @@ class TestMutationTesting:
 
         # Create another task and request
         from app.models import ComplianceSchedule, ComplianceType
+
         ctype_b = ComplianceType(
             firm_id=tenant_a.firm.id, name="GST", frequency="monthly", code="gst2"
         )
@@ -2322,6 +2340,7 @@ class TestMutationTesting:
 
 
 # ===== Summary Test Count =====
+
 
 def test_total_test_count():
     """Verify we have 113 tests (this is a meta-test)."""

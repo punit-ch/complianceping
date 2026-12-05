@@ -113,9 +113,9 @@ class ChecklistTemplateUpdate(BaseModel):
 
     name: NameStr | None = None
     description: DescriptionStr = None
-    items: Annotated[
-        list[ChecklistTemplateItemCreate], Field(min_length=1, max_length=100)
-    ] | None = None
+    items: (
+        Annotated[list[ChecklistTemplateItemCreate], Field(min_length=1, max_length=100)] | None
+    ) = None
 
     model_config = ConfigDict(extra="forbid")
 

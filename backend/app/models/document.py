@@ -78,9 +78,7 @@ class ChecklistTemplateItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             ondelete="CASCADE",
         ),
         UniqueConstraint("firm_id", "id", name="uq_checklist_template_items_firm_id_id"),
-        UniqueConstraint(
-            "firm_id", "template_id", "position", name="uq_template_item_position"
-        ),
+        UniqueConstraint("firm_id", "template_id", "position", name="uq_template_item_position"),
         CheckConstraint("position >= 1", name="ck_template_item_position_positive"),
         CheckConstraint(
             "name IS NOT NULL AND length(btrim(name)) >= 1", name="ck_template_item_name_not_blank"
@@ -121,9 +119,7 @@ class DocumentRequest(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             "position",
             name="uq_document_request_task_position",
         ),
-        CheckConstraint(
-            "position >= 1", name="ck_document_request_position_positive"
-        ),
+        CheckConstraint("position >= 1", name="ck_document_request_position_positive"),
         CheckConstraint(
             "name IS NOT NULL AND length(btrim(name)) >= 1",
             name="ck_document_request_name_not_blank",
@@ -148,9 +144,7 @@ class DocumentRequest(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    reviewed_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), nullable=True
-    )
+    reviewed_by_user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
     review_comment: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     uploaded_documents: Mapped[list["UploadedDocument"]] = relationship(
@@ -186,9 +180,7 @@ class UploadedDocument(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             "content_type IN ('application/pdf', 'image/jpeg', 'image/png')",
             name="ck_uploaded_document_content_type",
         ),
-        CheckConstraint(
-            "size_bytes <= 10485760", name="ck_uploaded_document_max_size"
-        ),
+        CheckConstraint("size_bytes <= 10485760", name="ck_uploaded_document_max_size"),
     )
 
     firm_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
@@ -199,9 +191,7 @@ class UploadedDocument(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     uploaded_via: Mapped[UploadedVia] = mapped_column(
         Enum(UploadedVia, name="uploaded_via", native_enum=False), nullable=False
     )
-    uploaded_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), nullable=True
-    )
+    uploaded_by_user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
     storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
 
     request: Mapped["DocumentRequest"] = relationship(
@@ -270,9 +260,7 @@ class UploadLink(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         ),
         UniqueConstraint("firm_id", "id", name="uq_upload_links_firm_id_id"),
         UniqueConstraint("firm_id", "token_hash", name="uq_upload_links_token_hash"),
-        CheckConstraint(
-            "expires_in_days BETWEEN 1 AND 30", name="ck_upload_link_expires_range"
-        ),
+        CheckConstraint("expires_in_days BETWEEN 1 AND 30", name="ck_upload_link_expires_range"),
         CheckConstraint(
             "token_hash IS NOT NULL AND length(btrim(token_hash)) >= 1",
             name="ck_upload_link_token_hash_not_blank",
@@ -286,9 +274,7 @@ class UploadLink(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_by_user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    revoked_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), nullable=True
-    )
+    revoked_by_user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
     last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     use_count: Mapped[int] = mapped_column(default=0, nullable=False)
 

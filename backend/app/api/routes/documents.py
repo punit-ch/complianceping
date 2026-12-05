@@ -58,6 +58,7 @@ router = APIRouter(tags=["documents"])
 
 # ===== Checklist Template Routes =====
 
+
 @router.post(
     "/checklist-templates",
     response_model=ChecklistTemplateRead,
@@ -149,6 +150,7 @@ def delete_checklist_template(
 
 
 # ===== Document Request Routes =====
+
 
 @router.post(
     "/compliance-tasks/{task_id}/document-requests",
@@ -279,6 +281,7 @@ def delete_document_request(
 
 # ===== State Machine Routes =====
 
+
 @router.post(
     "/document-requests/{request_id}/transition",
     response_model=DocumentRequestRead,
@@ -339,6 +342,7 @@ def get_document_request_events(
 
 
 # ===== File Upload Routes =====
+
 
 @router.post(
     "/document-requests/{request_id}/upload-url",
@@ -481,6 +485,7 @@ async def upload_file_direct(
 
 # ===== Upload Link Routes =====
 
+
 @router.post(
     "/compliance-tasks/{task_id}/upload-links",
     response_model=UploadLinkWithToken,
@@ -549,6 +554,7 @@ def revoke_upload_link(
 
 
 # ===== Public Upload Routes (no auth) =====
+
 
 @router.get(
     "/public/upload/{token}",
@@ -714,6 +720,7 @@ async def confirm_public_upload(
 
 
 # ===== Metrics Routes =====
+
 
 @router.get("/missing-counts", response_model=list[MissingCountsResponse])
 def get_missing_counts(

@@ -5,13 +5,14 @@ Revises: dbf0d5838113
 Create Date: 2026-12-04 21:43:33.849844
 
 """
+
 from collections.abc import Sequence
 
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = '69fa3d20323f'
-down_revision: str | Sequence[str] | None = '6e490d83e2be'
+revision: str = "69fa3d20323f"
+down_revision: str | Sequence[str] | None = "6e490d83e2be"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

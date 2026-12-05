@@ -35,6 +35,7 @@ from app.services.storage import generate_storage_key, get_storage_driver
 
 # ===== Checklist Template Services =====
 
+
 def create_checklist_template(
     db: Session,
     firm_id: UUID,
@@ -177,6 +178,7 @@ def delete_checklist_template(db: Session, firm_id: UUID, template_id: UUID) -> 
 
 # ===== Document Request Services =====
 
+
 def create_document_requests(
     db: Session,
     firm_id: UUID,
@@ -229,9 +231,7 @@ def get_document_request_with_files(
     return db.scalars(stmt).first()
 
 
-def list_document_requests(
-    db: Session, firm_id: UUID, task_id: UUID
-) -> Sequence[DocumentRequest]:
+def list_document_requests(db: Session, firm_id: UUID, task_id: UUID) -> Sequence[DocumentRequest]:
     """List all document requests for a task."""
     # Verify task exists and belongs to firm
     task_stmt = select(ComplianceTask).where(
@@ -360,6 +360,7 @@ def get_document_request_events(
 
 
 # ===== File Upload Services =====
+
 
 async def create_uploaded_document(
     db: Session,
@@ -496,6 +497,7 @@ async def confirm_upload(
 
 # ===== Upload Link Services =====
 
+
 def create_upload_link(
     db: Session,
     firm_id: UUID,
@@ -596,6 +598,7 @@ def record_upload_link_use(db: Session, link: UploadLink) -> None:
 
 # ===== Missing Counts & Metrics (for cross-piece integration) =====
 
+
 def get_missing_counts(db: Session, firm_id: UUID) -> list[dict[str, object]]:
     """Get missing document counts per task."""
     from sqlalchemy import case
@@ -642,9 +645,7 @@ def get_document_metrics(db: Session, firm_id: UUID) -> dict[str, object]:
     today = firm_today(firm)
 
     # Total requests
-    total_stmt = select(func.count(DocumentRequest.id)).where(
-        DocumentRequest.firm_id == firm_id
-    )
+    total_stmt = select(func.count(DocumentRequest.id)).where(DocumentRequest.firm_id == firm_id)
     total_requests = db.scalar(total_stmt) or 0
 
     # By status
@@ -679,14 +680,20 @@ def get_document_metrics(db: Session, firm_id: UUID) -> dict[str, object]:
     overdue_stmt = (
         select(func.count(func.distinct(DocumentRequest.task_id)))
         .select_from(DocumentRequest)
-        .join(ComplianceTask, and_(
-            ComplianceTask.firm_id == DocumentRequest.firm_id,
-            ComplianceTask.id == DocumentRequest.task_id,
-        ))
-        .join(ComplianceSchedule, and_(
-            ComplianceSchedule.firm_id == ComplianceTask.firm_id,
-            ComplianceSchedule.id == ComplianceTask.schedule_id,
-        ))
+        .join(
+            ComplianceTask,
+            and_(
+                ComplianceTask.firm_id == DocumentRequest.firm_id,
+                ComplianceTask.id == DocumentRequest.task_id,
+            ),
+        )
+        .join(
+            ComplianceSchedule,
+            and_(
+                ComplianceSchedule.firm_id == ComplianceTask.firm_id,
+                ComplianceSchedule.id == ComplianceTask.schedule_id,
+            ),
+        )
         .where(
             DocumentRequest.firm_id == firm_id,
             DocumentRequest.status.in_([DocumentStatus.MISSING, DocumentStatus.REQUESTED]),
