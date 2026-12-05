@@ -4,7 +4,6 @@
 user. Every new tenant-owned resource should get a cross-firm test built on this.
 """
 
-import secrets
 from dataclasses import dataclass
 
 from fastapi.testclient import TestClient
@@ -23,9 +22,9 @@ from tests.factories import make_firm, make_user
 class AuthedClient:
     """HTTP client logged in as one user; adds the CSRF header to state-changing calls."""
 
-    def __init__(self, db: Session, user: User, http_client: TestClient) -> None:
+    def __init__(self, db: Session, user: User, http_client: TestClient | None = None) -> None:
         _, token = create_session(db, user, get_settings())
-        self._http = http_client
+        self._http = http_client or TestClient(app)
         self._http.cookies.set(SESSION_COOKIE, token)
         self._csrf = derive_csrf_token(token, get_settings().secret_key.get_secret_value())
 
@@ -63,22 +62,32 @@ class Tenants:
     b: Tenant
 
 
-def build_tenant(db: Session, label: str, unique_suffix: str | None = None, http_client: TestClient | None = None) -> Tenant:
+def build_tenant(
+    db: Session, label: str, unique_suffix: str | None = None, http_client: TestClient | None = None
+) -> Tenant:
     firm = make_firm(db, f"Firm {label}")
-    suffix = unique_suffix or secrets.token_urlsafe(8)
-    admin = make_user(db, firm, f"admin-{label.lower()}-{suffix}@example.test", Role.ADMIN)
-    staff = make_user(db, firm, f"staff-{label.lower()}-{suffix}@example.test", Role.STAFF)
+    suffix = unique_suffix
+    suffix_part = f"-{suffix}" if suffix else ""
+    admin = make_user(db, firm, f"admin-{label.lower()}{suffix_part}@example.test", Role.ADMIN)
+    staff = make_user(db, firm, f"staff-{label.lower()}{suffix_part}@example.test", Role.STAFF)
     # Use the provided http_client (which has the get_db override) for both AuthedClients
     # to share the same database session. Create separate TestClient instances for each
     # user so they have independent cookie jars.
     if http_client is None:
         http_client = TestClient(app)
-    # Create separate TestClient instances that share the same app (and thus the same get_db override)
-    # but have independent cookie jars
+    # Create separate TestClient instances that share the app override but have independent
+    # cookie jars.
     from fastapi.testclient import TestClient as TestClientClass
+
     admin_client = TestClientClass(app)
     staff_client = TestClientClass(app)
     # Copy the dependency overrides from the provided client
     admin_client.app.dependency_overrides = http_client.app.dependency_overrides.copy()
     staff_client.app.dependency_overrides = http_client.app.dependency_overrides.copy()
-    return Tenant(firm, admin, staff, AuthedClient(db, admin, admin_client), AuthedClient(db, staff, staff_client))
+    return Tenant(
+        firm,
+        admin,
+        staff,
+        AuthedClient(db, admin, admin_client),
+        AuthedClient(db, staff, staff_client),
+    )

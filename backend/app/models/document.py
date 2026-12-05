@@ -115,7 +115,12 @@ class DocumentRequest(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             ondelete="RESTRICT",
         ),
         UniqueConstraint("firm_id", "id", name="uq_document_requests_firm_id_id"),
-        UniqueConstraint("firm_id", "task_id", "position", name="uq_document_request_task_position"),
+        UniqueConstraint(
+            "firm_id",
+            "task_id",
+            "position",
+            name="uq_document_request_task_position",
+        ),
         CheckConstraint(
             "position >= 1", name="ck_document_request_position_positive"
         ),

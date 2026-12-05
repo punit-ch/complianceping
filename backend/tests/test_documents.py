@@ -2,11 +2,13 @@
 
 import hashlib
 import secrets
+from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -27,7 +29,7 @@ from tests.tenancy import build_tenant
 @pytest.fixture
 def tenant_a(db_session: Session, client: TestClient):
     """Single tenant for tests that don't need cross-firm isolation."""
-    return build_tenant(db_session, "A", http_client=client)
+    return build_tenant(db_session, "A", unique_suffix="single", http_client=client)
 
 
 @pytest.fixture
@@ -499,7 +501,9 @@ class TestDocumentRequestCrossFirmIsolation:
 
     def test_cannot_list_other_firm_task_requests(self, tenants, task_a_for_tenant_a):
         """Test that firm B cannot list firm A's task requests."""
-        response = tenants.b.api.get(f"/api/compliance-tasks/{task_a_for_tenant_a.id}/document-requests")
+        response = tenants.b.api.get(
+            f"/api/compliance-tasks/{task_a_for_tenant_a.id}/document-requests"
+        )
         assert response.status_code == 404
 
     def test_cannot_access_other_firm_request(self, tenants, task_a_for_tenant_a):
@@ -1096,7 +1100,9 @@ class TestPublicUpload:
         response = public_client.get(f"/api/public/upload/{fake_token}")
         assert response.status_code == 404
 
-    def test_get_public_upload_link_expired(self, db_session, client, tenant_a, task_a, public_request):
+    def test_get_public_upload_link_expired(
+        self, db_session, client, tenant_a, task_a, public_request
+    ):
         """Test that expired link returns 410."""
 
         # Create link with db_session directly to set expiry in past
@@ -1117,7 +1123,9 @@ class TestPublicUpload:
         assert response.status_code == 410
         assert "expired" in response.json()["detail"].lower()
 
-    def test_get_public_upload_link_revoked(self, db_session, client, tenant_a, task_a, public_request):
+    def test_get_public_upload_link_revoked(
+        self, db_session, client, tenant_a, task_a, public_request
+    ):
         """Test that revoked link returns 410."""
 
         # Create and revoke a link
@@ -1242,7 +1250,9 @@ class TestPublicUpload:
         response = public_client.get(f"/api/public/upload/{fake_token}")
         assert response.status_code == 404
 
-    def test_public_upload_link_records_use(self, db_session, client, tenant_a, task_a, upload_link, public_request):
+    def test_public_upload_link_records_use(
+        self, db_session, client, tenant_a, task_a, upload_link, public_request
+    ):
         """Test that using a public upload link increments use_count."""
 
         # Use the existing client which already has the db override
@@ -1550,10 +1560,12 @@ class TestDatabaseConstraints:
             created_by_user_id=tenant_a.admin.id,
         )
         db_session.add(template)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
-    def test_checklist_template_item_name_not_blank(self, db_session: Session, tenant_a, checklist_template):
+    def test_checklist_template_item_name_not_blank(
+        self, db_session: Session, tenant_a, checklist_template
+    ):
         """Test that checklist template item name cannot be blank at DB level."""
         item = ChecklistTemplateItem(
             firm_id=tenant_a.firm.id,
@@ -1562,10 +1574,12 @@ class TestDatabaseConstraints:
             name="   ",
         )
         db_session.add(item)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
-    def test_checklist_template_item_position_positive(self, db_session: Session, tenant_a, checklist_template):
+    def test_checklist_template_item_position_positive(
+        self, db_session: Session, tenant_a, checklist_template
+    ):
         """Test that checklist template item position must be >= 1."""
         item = ChecklistTemplateItem(
             firm_id=tenant_a.firm.id,
@@ -1574,7 +1588,7 @@ class TestDatabaseConstraints:
             name="Valid Name",
         )
         db_session.add(item)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
     def test_document_request_name_not_blank(self, db_session: Session, tenant_a, task_a):
@@ -1586,7 +1600,7 @@ class TestDatabaseConstraints:
             name="   ",
         )
         db_session.add(req)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
     def test_document_request_position_positive(self, db_session: Session, tenant_a, task_a):
@@ -1598,10 +1612,12 @@ class TestDatabaseConstraints:
             name="Valid Name",
         )
         db_session.add(req)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
-    def test_document_request_review_comment_min_length(self, db_session: Session, tenant_a, task_a):
+    def test_document_request_review_comment_min_length(
+        self, db_session: Session, tenant_a, task_a
+    ):
         """Test that review comment must be at least 3 chars if present."""
         req = DocumentRequest(
             firm_id=tenant_a.firm.id,
@@ -1611,7 +1627,7 @@ class TestDatabaseConstraints:
             review_comment="ab",  # Too short
         )
         db_session.add(req)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
     def test_upload_link_expires_range(self, db_session: Session, tenant_a, task_a):
@@ -1624,9 +1640,10 @@ class TestDatabaseConstraints:
             expires_at=datetime.now(UTC) + timedelta(days=7),
             created_by_user_id=tenant_a.admin.id,
         )
-        db_session.add(link)
-        with pytest.raises(Exception):
-            db_session.flush()
+        with pytest.raises(IntegrityError):
+            with db_session.begin_nested():
+                db_session.add(link)
+                db_session.flush()
 
         link2 = UploadLink(
             firm_id=tenant_a.firm.id,
@@ -1636,9 +1653,10 @@ class TestDatabaseConstraints:
             expires_at=datetime.now(UTC) + timedelta(days=31),
             created_by_user_id=tenant_a.admin.id,
         )
-        db_session.add(link2)
-        with pytest.raises(Exception):
-            db_session.flush()
+        with pytest.raises(IntegrityError):
+            with db_session.begin_nested():
+                db_session.add(link2)
+                db_session.flush()
 
     def test_upload_link_token_hash_not_blank(self, db_session: Session, tenant_a, task_a):
         """Test that token_hash cannot be blank."""
@@ -1651,7 +1669,7 @@ class TestDatabaseConstraints:
             created_by_user_id=tenant_a.admin.id,
         )
         db_session.add(link)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
     def test_uploaded_document_content_type(self, db_session: Session, tenant_a, task_a):
@@ -1675,7 +1693,7 @@ class TestDatabaseConstraints:
             storage_key="test-key",
         )
         db_session.add(doc)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
     def test_uploaded_document_size_nonneg(self, db_session: Session, tenant_a, task_a):
@@ -1699,7 +1717,7 @@ class TestDatabaseConstraints:
             storage_key="test-key",
         )
         db_session.add(doc)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
     def test_uploaded_document_max_size(self, db_session: Session, tenant_a, task_a):
@@ -1723,7 +1741,7 @@ class TestDatabaseConstraints:
             storage_key="test-key",
         )
         db_session.add(doc)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
     def test_uploaded_document_filename_not_blank(self, db_session: Session, tenant_a, task_a):
@@ -1747,7 +1765,7 @@ class TestDatabaseConstraints:
             storage_key="test-key",
         )
         db_session.add(doc)
-        with pytest.raises(Exception) as exc_info:
+        with pytest.raises(IntegrityError) as exc_info:
             db_session.flush()
         assert exc_info.value is not None
 
@@ -1770,7 +1788,7 @@ class TestDatabaseConstraints:
             actor_type="invalid_type",
         )
         db_session.add(event)
-        with pytest.raises(Exception) as exc_info:
+        with pytest.raises(IntegrityError) as exc_info:
             db_session.flush()
         assert exc_info.value is not None
 
@@ -1793,7 +1811,7 @@ class TestDatabaseConstraints:
             actor_type="user",
         )
         db_session.add(event)
-        with pytest.raises(Exception):
+        with pytest.raises(IntegrityError):
             db_session.flush()
 
 
@@ -1917,7 +1935,9 @@ class TestIntegration:
 
         # Firm B creates their own task
         from app.models import ComplianceSchedule, ComplianceType
-        ctype_b = ComplianceType(firm_id=tenants.b.firm.id, name="GST", frequency="monthly", code="gst")
+        ctype_b = ComplianceType(
+            firm_id=tenants.b.firm.id, name="GST", frequency="monthly", code="gst"
+        )
         db_session.add(ctype_b)
         db_session.flush()
 
@@ -1982,7 +2002,9 @@ class TestMutationTesting:
             json={"requests": [{"position": 1, "name": "Doc"}]},
         )
         req_id = create_resp.json()[0]["id"]
-        tenant_a.api.post(f"/api/document-requests/{req_id}/transition", json={"status": "requested"})
+        tenant_a.api.post(
+            f"/api/document-requests/{req_id}/transition", json={"status": "requested"}
+        )
 
         # Try to skip SUBMITTED
         response = tenant_a.api.post(
@@ -2013,8 +2035,12 @@ class TestMutationTesting:
             json={"requests": [{"position": 1, "name": "Doc"}]},
         )
         req_id = create_resp.json()[0]["id"]
-        tenant_a.api.post(f"/api/document-requests/{req_id}/transition", json={"status": "requested"})
-        tenant_a.api.post(f"/api/document-requests/{req_id}/transition", json={"status": "submitted"})
+        tenant_a.api.post(
+            f"/api/document-requests/{req_id}/transition", json={"status": "requested"}
+        )
+        tenant_a.api.post(
+            f"/api/document-requests/{req_id}/transition", json={"status": "submitted"}
+        )
 
         response = tenant_a.api.post(
             f"/api/document-requests/{req_id}/transition",
@@ -2038,7 +2064,9 @@ class TestMutationTesting:
             json={"requests": [{"position": 1, "name": "Doc"}]},
         )
         req_id = create_resp.json()[0]["id"]
-        tenant_a.api.post(f"/api/document-requests/{req_id}/transition", json={"status": "requested"})
+        tenant_a.api.post(
+            f"/api/document-requests/{req_id}/transition", json={"status": "requested"}
+        )
 
         invalid_types = [
             "application/exe",
@@ -2061,11 +2089,17 @@ class TestMutationTesting:
             json={"requests": [{"position": 1, "name": "Doc"}]},
         )
         req_id = create_resp.json()[0]["id"]
-        tenant_a.api.post(f"/api/document-requests/{req_id}/transition", json={"status": "requested"})
+        tenant_a.api.post(
+            f"/api/document-requests/{req_id}/transition", json={"status": "requested"}
+        )
 
         response = tenant_a.api.post(
             f"/api/document-requests/{req_id}/upload-url",
-            data={"filename": "test.pdf", "content_type": "application/pdf", "size_bytes": 10_485_761},
+            data={
+                "filename": "test.pdf",
+                "content_type": "application/pdf",
+                "size_bytes": 10_485_761,
+            },
         )
         assert response.status_code == 400
 
@@ -2084,12 +2118,26 @@ class TestMutationTesting:
             ("GET", f"/api/document-requests/{req_id}", None, "json"),
             ("PATCH", f"/api/document-requests/{req_id}", {"name": "Updated"}, "json"),
             ("DELETE", f"/api/document-requests/{req_id}", None, "json"),
-            ("POST", f"/api/document-requests/{req_id}/transition", {"status": "requested"}, "json"),
+            (
+                "POST",
+                f"/api/document-requests/{req_id}/transition",
+                {"status": "requested"},
+                "json",
+            ),
             ("GET", f"/api/document-requests/{req_id}/events", None, "json"),
             ("POST", f"/api/document-requests/{req_id}/upload-url",
-             {"filename": "test.pdf", "content_type": "application/pdf", "size_bytes": 1024}, "form"),
+             {
+                 "filename": "test.pdf",
+                 "content_type": "application/pdf",
+                 "size_bytes": 1024,
+             }, "form"),
             ("POST", f"/api/document-requests/{req_id}/confirm-upload",
-             {"storage_key": "key", "filename": "test.pdf", "content_type": "application/pdf", "size_bytes": 1024}, "form"),
+             {
+                 "storage_key": "key",
+                 "filename": "test.pdf",
+                 "content_type": "application/pdf",
+                 "size_bytes": 1024,
+             }, "form"),
         ]
 
         for method, endpoint, payload, payload_type in endpoints:
@@ -2104,9 +2152,11 @@ class TestMutationTesting:
                 resp = tenants.b.api.patch(endpoint, json=payload)
             elif method == "DELETE":
                 resp = tenants.b.api.delete(endpoint)
-            assert resp.status_code == 404, f"{method} {endpoint} should return 404, got {resp.status_code}"
+            assert resp.status_code == 404, (
+                f"{method} {endpoint} should return 404, got {resp.status_code}"
+            )
 
-        # Skip file upload endpoint as it requires multipart and returns 500 when not found (expected behavior difference)
+        # Skip file upload because this test suite does not provide multipart upload.
 
         # Also test upload links
         link_resp = tenants.a.api.post(
@@ -2196,7 +2246,9 @@ class TestMutationTesting:
 
         # Create another task and request
         from app.models import ComplianceSchedule, ComplianceType
-        ctype_b = ComplianceType(firm_id=tenant_a.firm.id, name="GST", frequency="monthly", code="gst2")
+        ctype_b = ComplianceType(
+            firm_id=tenant_a.firm.id, name="GST", frequency="monthly", code="gst2"
+        )
         db_session.add(ctype_b)
         db_session.flush()
 
@@ -2247,7 +2299,9 @@ class TestMutationTesting:
         req_id = create_resp.json()[0]["id"]
 
         # Transition MISSING -> REQUESTED
-        tenant_a.api.post(f"/api/document-requests/{req_id}/transition", json={"status": "requested"})
+        tenant_a.api.post(
+            f"/api/document-requests/{req_id}/transition", json={"status": "requested"}
+        )
 
         # Check event recorded
         events = tenant_a.api.get(f"/api/document-requests/{req_id}/events").json()
@@ -2257,7 +2311,9 @@ class TestMutationTesting:
         assert events[0]["actor_type"] == "user"
 
         # Transition REQUESTED -> SUBMITTED
-        tenant_a.api.post(f"/api/document-requests/{req_id}/transition", json={"status": "submitted"})
+        tenant_a.api.post(
+            f"/api/document-requests/{req_id}/transition", json={"status": "submitted"}
+        )
 
         events = tenant_a.api.get(f"/api/document-requests/{req_id}/events").json()
         assert len(events) == 2
