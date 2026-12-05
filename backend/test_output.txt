@@ -1,0 +1,452 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 131 items
+
+tests/test_documents.py::TestChecklistTemplateCRUD::test_create_checklist_template PASSED [  0%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_create_checklist_template_minimal PASSED [  1%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_create_checklist_template_validation_empty_name PASSED [  2%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_create_checklist_template_validation_empty_items PASSED [  3%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_create_checklist_template_validation_duplicate_position PASSED [  3%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_create_checklist_template_validation_item_name_empty PASSED [  4%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_create_checklist_template_validation_position_zero PASSED [  5%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_list_checklist_templates PASSED [  6%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_get_checklist_template PASSED [  6%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_get_checklist_template_not_found PASSED [  7%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_update_checklist_template_name PASSED [  8%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_update_checklist_template_description PASSED [  9%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_update_checklist_template_items PASSED [  9%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_update_checklist_template_not_found PASSED [ 10%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_delete_checklist_template PASSED [ 11%]
+tests/test_documents.py::TestChecklistTemplateCRUD::test_delete_checklist_template_not_found PASSED [ 12%]
+tests/test_documents.py::TestChecklistTemplateCrossFirmIsolation::test_cannot_access_other_firm_template PASSED [ 12%]
+tests/test_documents.py::TestChecklistTemplateCrossFirmIsolation::test_cannot_update_other_firm_template PASSED [ 13%]
+tests/test_documents.py::TestChecklistTemplateCrossFirmIsolation::test_cannot_delete_other_firm_template PASSED [ 14%]
+tests/test_documents.py::TestChecklistTemplateCrossFirmIsolation::test_list_templates_only_own_firm PASSED [ 15%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_create_document_requests_bulk PASSED [ 16%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_create_document_requests_list PASSED [ 16%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_create_document_requests_invalid_task PASSED [ 17%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_create_document_requests_validation_position PASSED [ 18%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_create_document_requests_validation_name PASSED [ 19%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_list_document_requests PASSED [ 19%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_get_document_request PASSED [ 20%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_get_document_request_not_found PASSED [ 21%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_update_document_request PASSED [ 22%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_update_document_request_not_found PASSED [ 22%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_delete_document_request PASSED [ 23%]
+tests/test_documents.py::TestDocumentRequestCRUD::test_delete_document_request_not_found PASSED [ 24%]
+tests/test_documents.py::TestDocumentRequestCrossFirmIsolation::test_cannot_create_requests_for_other_firm_task PASSED [ 25%]
+tests/test_documents.py::TestDocumentRequestCrossFirmIsolation::test_cannot_list_other_firm_task_requests PASSED [ 25%]
+tests/test_documents.py::TestDocumentRequestCrossFirmIsolation::test_cannot_access_other_firm_request PASSED [ 26%]
+tests/test_documents.py::TestDocumentRequestCrossFirmIsolation::test_cannot_update_other_firm_request PASSED [ 27%]
+tests/test_documents.py::TestDocumentRequestCrossFirmIsolation::test_cannot_delete_other_firm_request PASSED [ 28%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_missing_to_requested PASSED [ 29%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_requested_to_submitted PASSED [ 29%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_submitted_to_accepted PASSED [ 30%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_submitted_to_rejected PASSED [ 31%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_rejected_to_requested PASSED [ 32%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_missing_to_submitted_invalid PASSED [ 32%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_missing_to_accepted_invalid PASSED [ 33%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_requested_to_accepted_invalid PASSED [ 34%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_accepted_terminal PASSED [ 35%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_rejected_requires_comment PASSED [ 35%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_not_found PASSED [ 36%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_staff_only PASSED [ 37%]
+tests/test_documents.py::TestStateMachineTransitions::test_transition_records_event PASSED [ 38%]
+tests/test_documents.py::TestStateMachineTransitions::test_get_events_not_found PASSED [ 38%]
+tests/test_documents.py::TestStateMachineTransitions::test_events_cross_firm_isolation PASSED [ 39%]
+tests/test_documents.py::TestFileUpload::test_get_upload_url PASSED      [ 40%]
+tests/test_documents.py::TestFileUpload::test_get_upload_url_invalid_request PASSED [ 41%]
+tests/test_documents.py::TestFileUpload::test_get_upload_url_validation_file_type PASSED [ 41%]
+tests/test_documents.py::TestFileUpload::test_get_upload_url_validation_size PASSED [ 42%]
+tests/test_documents.py::TestFileUpload::test_confirm_upload PASSED      [ 43%]
+tests/test_documents.py::TestFileUpload::test_confirm_upload_invalid_request FAILED [ 44%]
+tests/test_documents.py::TestFileUpload::test_confirm_upload_size_mismatch PASSED [ 45%]
+tests/test_documents.py::TestFileUpload::test_direct_file_upload PASSED  [ 45%]
+tests/test_documents.py::TestFileUpload::test_direct_file_upload_size_limit PASSED [ 46%]
+tests/test_documents.py::TestFileUpload::test_direct_file_upload_invalid_type PASSED [ 47%]
+tests/test_documents.py::TestFileUpload::test_direct_file_upload_not_found FAILED [ 48%]
+tests/test_documents.py::TestFileUpload::test_upload_auto_transitions_to_submitted PASSED [ 48%]
+tests/test_documents.py::TestUploadLinks::test_create_upload_link PASSED [ 49%]
+tests/test_documents.py::TestUploadLinks::test_create_upload_link_default_expiry PASSED [ 50%]
+tests/test_documents.py::TestUploadLinks::test_create_upload_link_validation_expiry_range PASSED [ 51%]
+tests/test_documents.py::TestUploadLinks::test_create_upload_link_invalid_task PASSED [ 51%]
+tests/test_documents.py::TestUploadLinks::test_list_upload_links FAILED  [ 52%]
+tests/test_documents.py::TestUploadLinks::test_list_upload_links_empty PASSED [ 53%]
+tests/test_documents.py::TestUploadLinks::test_revoke_upload_link PASSED [ 54%]
+tests/test_documents.py::TestUploadLinks::test_revoke_already_revoked_link PASSED [ 54%]
+tests/test_documents.py::TestUploadLinks::test_revoke_upload_link_not_found PASSED [ 55%]
+tests/test_documents.py::TestUploadLinks::test_revoke_upload_link_cross_firm FAILED [ 56%]
+tests/test_documents.py::TestPublicUpload::test_get_public_upload_link FAILED [ 57%]
+tests/test_documents.py::TestPublicUpload::test_get_public_upload_link_not_found PASSED [ 58%]
+tests/test_documents.py::TestPublicUpload::test_get_public_upload_link_expired FAILED [ 58%]
+tests/test_documents.py::TestPublicUpload::test_get_public_upload_link_revoked FAILED [ 59%]
+tests/test_documents.py::TestPublicUpload::test_get_public_upload_url PASSED [ 60%]
+tests/test_documents.py::TestPublicUpload::test_get_public_upload_url_wrong_request PASSED [ 61%]
+tests/test_documents.py::TestPublicUpload::test_get_public_upload_url_invalid_file_type FAILED [ 61%]
+tests/test_documents.py::TestPublicUpload::test_confirm_public_upload FAILED [ 62%]
+tests/test_documents.py::TestPublicUpload::test_confirm_public_upload_wrong_request FAILED [ 63%]
+tests/test_documents.py::TestPublicUpload::test_public_endpoints_identical_errors PASSED [ 64%]
+tests/test_documents.py::TestPublicUpload::test_public_upload_link_records_use FAILED [ 64%]
+tests/test_documents.py::TestPublicUpload::test_public_upload_no_auth_required FAILED [ 65%]
+tests/test_documents.py::TestMetrics::test_get_missing_counts FAILED     [ 66%]
+tests/test_documents.py::TestMetrics::test_get_document_metrics FAILED   [ 67%]
+tests/test_documents.py::TestMetrics::test_metrics_cross_firm_isolation FAILED [ 67%]
+tests/test_documents.py::TestEdgeCases::test_token_hashing PASSED        [ 68%]
+tests/test_documents.py::TestEdgeCases::test_concurrent_upload_links PASSED [ 69%]
+tests/test_documents.py::TestEdgeCases::test_upload_link_token_uniqueness PASSED [ 70%]
+tests/test_documents.py::TestEdgeCases::test_large_checklist_template PASSED [ 70%]
+tests/test_documents.py::TestEdgeCases::test_checklist_template_max_items_exceeded PASSED [ 71%]
+tests/test_documents.py::TestEdgeCases::test_bulk_document_requests_max PASSED [ 72%]
+tests/test_documents.py::TestEdgeCases::test_bulk_document_requests_exceeded PASSED [ 73%]
+tests/test_documents.py::TestEdgeCases::test_document_request_position_uniqueness FAILED [ 74%]
+tests/test_documents.py::TestEdgeCases::test_csrf_protection_on_state_changing FAILED [ 74%]
+tests/test_documents.py::TestEdgeCases::test_upload_link_created_by_staff PASSED [ 75%]
+tests/test_documents.py::TestEdgeCases::test_transition_by_staff PASSED  [ 76%]
+tests/test_documents.py::TestEdgeCases::test_revoke_by_staff PASSED      [ 77%]
+tests/test_documents.py::TestDatabaseConstraints::test_checklist_template_name_not_blank FAILED [ 77%]
+tests/test_documents.py::TestDatabaseConstraints::test_checklist_template_item_name_not_blank PASSED [ 78%]
+tests/test_documents.py::TestDatabaseConstraints::test_checklist_template_item_position_positive PASSED [ 79%]
+tests/test_documents.py::TestDatabaseConstraints::test_document_request_name_not_blank PASSED [ 80%]
+tests/test_documents.py::TestDatabaseConstraints::test_document_request_position_positive PASSED [ 80%]
+tests/test_documents.py::TestDatabaseConstraints::test_document_request_review_comment_min_length PASSED [ 81%]
+tests/test_documents.py::TestDatabaseConstraints::test_upload_link_expires_range PASSED [ 82%]
+tests/test_documents.py::TestDatabaseConstraints::test_upload_link_token_hash_not_blank PASSED [ 83%]
+tests/test_documents.py::TestDatabaseConstraints::test_uploaded_document_content_type PASSED [ 83%]
+tests/test_documents.py::TestDatabaseConstraints::test_uploaded_document_size_nonneg PASSED [ 84%]
+tests/test_documents.py::TestDatabaseConstraints::test_uploaded_document_max_size PASSED [ 85%]
+tests/test_documents.py::TestDatabaseConstraints::test_uploaded_document_filename_not_blank PASSED [ 86%]
+tests/test_documents.py::TestDatabaseConstraints::test_document_request_event_actor_type PASSED [ 87%]
+tests/test_documents.py::TestDatabaseConstraints::test_document_request_event_statuses_not_blank PASSED [ 87%]
+tests/test_documents.py::TestIntegration::test_full_document_lifecycle FAILED [ 88%]
+tests/test_documents.py::TestIntegration::test_checklist_template_to_document_requests PASSED [ 89%]
+tests/test_documents.py::TestIntegration::test_multiple_firms_independent FAILED [ 90%]
+tests/test_documents.py::TestMutationTesting::test_transition_mutation_check_requested_to_accepted PASSED [ 90%]
+tests/test_documents.py::TestMutationTesting::test_transition_mutation_check_missing_to_submitted PASSED [ 91%]
+tests/test_documents.py::TestMutationTesting::test_reject_requires_comment_mutation PASSED [ 92%]
+tests/test_documents.py::TestMutationTesting::test_upload_link_expiry_mutation PASSED [ 93%]
+tests/test_documents.py::TestMutationTesting::test_file_type_validation_mutation PASSED [ 93%]
+tests/test_documents.py::TestMutationTesting::test_file_size_limit_mutation PASSED [ 94%]
+tests/test_documents.py::TestMutationTesting::test_cross_firm_isolation_mutation FAILED [ 95%]
+tests/test_documents.py::TestMutationTesting::test_template_item_position_uniqueness_mutation PASSED [ 96%]
+tests/test_documents.py::TestMutationTesting::test_revoked_link_mutation PASSED [ 96%]
+tests/test_documents.py::TestMutationTesting::test_expired_link_mutation FAILED [ 97%]
+tests/test_documents.py::TestMutationTesting::test_public_upload_wrong_task_mutation FAILED [ 98%]
+tests/test_documents.py::TestMutationTesting::test_event_recording_mutation PASSED [ 99%]
+tests/test_documents.py::test_total_test_count PASSED                    [100%]
+
+================================== FAILURES ===================================
+E   assert 400 == 404
+     +  where 400 = <Response [400 Bad Request]>.status_code
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:53.978537+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/5471d4d8-98ed-4bc0-8da4-a1e7d11d074e/confirm-upload \"HTTP/1.1 400 Bad Request\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/5471d4d8-98ed-4bc0-8da4-a1e7d11d074e/confirm-upload "HTTP/1.1 400 Bad Request"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:867: assert 400 == 404
+E   ValueError: Document request not found
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:54.888832+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/e08f3a2f-8c76-4d22-89b1-a13c5c2f7264/file \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/e08f3a2f-8c76-4d22-89b1-a13c5c2f7264/file "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\app\services\documents.py:403: ValueError: Document request not found
+E   assert 7 == 14
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:55.486775+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/468f932c-b016-4641-b473-a62912d9443e/upload-links \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:55.529948+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/468f932c-b016-4641-b473-a62912d9443e/upload-links \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:55.574389+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/compliance-tasks/468f932c-b016-4641-b473-a62912d9443e/upload-links \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/468f932c-b016-4641-b473-a62912d9443e/upload-links "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/468f932c-b016-4641-b473-a62912d9443e/upload-links "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/compliance-tasks/468f932c-b016-4641-b473-a62912d9443e/upload-links "HTTP/1.1 200 OK"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:993: assert 7 == 14
+E   KeyError: 'id'
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:56.135204+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/abc7e8ea-338b-4f6c-9aef-3a1efcbba72f/upload-links \"HTTP/1.1 404 Not Found\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/abc7e8ea-338b-4f6c-9aef-3a1efcbba72f/upload-links "HTTP/1.1 404 Not Found"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:1041: KeyError: 'id'
+E   ModuleNotFoundError: No module named 'app.models.compliance_task'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:56.223330+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/f57a45c7-b2fd-4e4c-a81a-4d8fe359acf5/upload-links \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:56.260560+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/f57a45c7-b2fd-4e4c-a81a-4d8fe359acf5/document-requests \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/f57a45c7-b2fd-4e4c-a81a-4d8fe359acf5/upload-links "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/f57a45c7-b2fd-4e4c-a81a-4d8fe359acf5/document-requests "HTTP/1.1 201 Created"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:56.291204+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/public/upload/mz2jvxqXW3jJzpG3gmMjKYjfEHNMCuoDKGyIcf59Oa8 \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/public/upload/mz2jvxqXW3jJzpG3gmMjKYjfEHNMCuoDKGyIcf59Oa8 "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\app\api\routes\documents.py:574: ModuleNotFoundError: No module named 'app.models.compliance_task'
+E   psycopg.errors.ForeignKeyViolation: insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+    DETAIL:  Key (firm_id, created_by_user_id)=(366c43d8-00e9-41c9-b38e-e5fe467acf0e, 6cbbccc5-688c-4966-9c1b-7bf94466811c) is not present in table "users".
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+    DETAIL:  Key (firm_id, created_by_user_id)=(366c43d8-00e9-41c9-b38e-e5fe467acf0e, 6cbbccc5-688c-4966-9c1b-7bf94466811c) is not present in table "users".
+    [SQL: INSERT INTO upload_links (firm_id, task_id, token_hash, expires_in_days, expires_at, created_by_user_id, revoked_at, revoked_by_user_id, last_used_at, use_count) VALUES (%(firm_id)s::UUID, %(task_id)s::UUID, %(token_hash)s::VARCHAR, %(expires_in_days)s::INTEGER, %(expires_at)s::TIMESTAMP WITH TIME ZONE, %(created_by_user_id)s::UUID, %(revoked_at)s::TIMESTAMP WITH TIME ZONE, %(revoked_by_user_id)s::UUID, %(last_used_at)s::TIMESTAMP WITH TIME ZONE, %(use_count)s::INTEGER) RETURNING upload_links.id, upload_links.created_at, upload_links.updated_at]
+    [parameters: {'firm_id': UUID('366c43d8-00e9-41c9-b38e-e5fe467acf0e'), 'task_id': UUID('e5017dae-50f4-453a-bd5d-1f65962db780'), 'token_hash': '4e2896d69da8238048c6134190dae4c88acb79ebe2764f29507d099b8e719135', 'expires_in_days': 7, 'expires_at': datetime.datetime(2026, 12, 1, 17, 46, 56, 519819, tzinfo=datetime.timezone.utc), 'created_by_user_id': UUID('6cbbccc5-688c-4966-9c1b-7bf94466811c'), 'revoked_at': None, 'revoked_by_user_id': None, 'last_used_at': None, 'use_count': 0}]
+    (Background on this error at: https://sqlalche.me/e/21/gkpj)
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:56.510191+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/e5017dae-50f4-453a-bd5d-1f65962db780/document-requests \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/e5017dae-50f4-453a-bd5d-1f65962db780/document-requests "HTTP/1.1 201 Created"
+C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+E   psycopg.errors.ForeignKeyViolation: insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+    DETAIL:  Key (firm_id, created_by_user_id)=(4cf9a49d-5ae4-4808-bf1d-89a3f72ec901, 05966fb1-bb31-4323-b45a-5e8e7f36af6a) is not present in table "users".
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+    DETAIL:  Key (firm_id, created_by_user_id)=(4cf9a49d-5ae4-4808-bf1d-89a3f72ec901, 05966fb1-bb31-4323-b45a-5e8e7f36af6a) is not present in table "users".
+    [SQL: INSERT INTO upload_links (firm_id, task_id, token_hash, expires_in_days, expires_at, created_by_user_id, revoked_at, revoked_by_user_id, last_used_at, use_count) VALUES (%(firm_id)s::UUID, %(task_id)s::UUID, %(token_hash)s::VARCHAR, %(expires_in_days)s::INTEGER, %(expires_at)s::TIMESTAMP WITH TIME ZONE, %(created_by_user_id)s::UUID, %(revoked_at)s::TIMESTAMP WITH TIME ZONE, %(revoked_by_user_id)s::UUID, %(last_used_at)s::TIMESTAMP WITH TIME ZONE, %(use_count)s::INTEGER) RETURNING upload_links.id, upload_links.created_at, upload_links.updated_at]
+    [parameters: {'firm_id': UUID('4cf9a49d-5ae4-4808-bf1d-89a3f72ec901'), 'task_id': UUID('c32ee26e-b40c-4fbc-ac3f-13cf4d8d26c3'), 'token_hash': '727471b0f8e719b0295096fb31ebec03713af28cab9d908cbb2bd5f32355e36b', 'expires_in_days': 7, 'expires_at': datetime.datetime(2026, 12, 9, 17, 46, 56, 632884, tzinfo=datetime.timezone.utc), 'created_by_user_id': UUID('05966fb1-bb31-4323-b45a-5e8e7f36af6a'), 'revoked_at': datetime.datetime(2026, 12, 2, 17, 46, 56, 635651, tzinfo=datetime.timezone.utc), 'revoked_by_user_id': UUID('05966fb1-bb31-4323-b45a-5e8e7f36af6a'), 'last_used_at': None, 'use_count': 0}]
+    (Background on this error at: https://sqlalche.me/e/21/gkpj)
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:56.622615+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/c32ee26e-b40c-4fbc-ac3f-13cf4d8d26c3/document-requests \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/c32ee26e-b40c-4fbc-ac3f-13cf4d8d26c3/document-requests "HTTP/1.1 201 Created"
+C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+E   assert 422 == 400
+     +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:57.001761+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/e72e27f8-2f6f-49d9-9c13-db8328443c94/upload-links \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:57.033564+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/e72e27f8-2f6f-49d9-9c13-db8328443c94/document-requests \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/e72e27f8-2f6f-49d9-9c13-db8328443c94/upload-links "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/e72e27f8-2f6f-49d9-9c13-db8328443c94/document-requests "HTTP/1.1 201 Created"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:57.074806+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/public/upload/s_azS-OwmH5yZQIh78b-Jn3sLr4iUjMrWmvXPArQH0Q/upload-url \"HTTP/1.1 422 Unprocessable Entity\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/public/upload/s_azS-OwmH5yZQIh78b-Jn3sLr4iUjMrWmvXPArQH0Q/upload-url "HTTP/1.1 422 Unprocessable Entity"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:1212: assert 422 == 400
+E   psycopg.ProgrammingError: cannot adapt type 'function' using placeholder '%s' (format: AUTO)
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.ProgrammingError: (psycopg.ProgrammingError) cannot adapt type 'function' using placeholder '%s' (format: AUTO)
+    [SQL: SELECT document_requests.firm_id, document_requests.task_id, document_requests.position, document_requests.name, document_requests.description, document_requests.required, document_requests.status, document_requests.requested_at, document_requests.submitted_at, document_requests.reviewed_at, document_requests.reviewed_by_user_id, document_requests.review_comment, document_requests.id, document_requests.created_at, document_requests.updated_at 
+    FROM document_requests 
+    WHERE document_requests.firm_id = %(firm_id_1)s::UUID AND document_requests.id = %(id_1)s::UUID]
+    [parameters: {'firm_id_1': UUID('a2525aa2-c54c-44f9-80ac-fc650d99d8c7'), 'id_1': <function Form at 0x000001BFBD61FCC0>}]
+    (Background on this error at: https://sqlalche.me/e/21/f405)
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:57.156940+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/fe32722d-84ee-48f8-a597-be73aa2a2d80/upload-links \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:57.192815+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/fe32722d-84ee-48f8-a597-be73aa2a2d80/document-requests \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/fe32722d-84ee-48f8-a597-be73aa2a2d80/upload-links "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/fe32722d-84ee-48f8-a597-be73aa2a2d80/document-requests "HTTP/1.1 201 Created"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:57.218596+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/public/upload/KxgHGXAFNUlX-8RwCMjj_BzmOYv2U6CI4LT45GRG9B4/confirm-upload \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/public/upload/KxgHGXAFNUlX-8RwCMjj_BzmOYv2U6CI4LT45GRG9B4/confirm-upload "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.ProgrammingError: (psycopg.ProgrammingError) cannot adapt type 'function' using placeholder '%s' (format: AUTO)
+E   psycopg.ProgrammingError: cannot adapt type 'function' using placeholder '%s' (format: AUTO)
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.ProgrammingError: (psycopg.ProgrammingError) cannot adapt type 'function' using placeholder '%s' (format: AUTO)
+    [SQL: SELECT document_requests.firm_id, document_requests.task_id, document_requests.position, document_requests.name, document_requests.description, document_requests.required, document_requests.status, document_requests.requested_at, document_requests.submitted_at, document_requests.reviewed_at, document_requests.reviewed_by_user_id, document_requests.review_comment, document_requests.id, document_requests.created_at, document_requests.updated_at 
+    FROM document_requests 
+    WHERE document_requests.firm_id = %(firm_id_1)s::UUID AND document_requests.id = %(id_1)s::UUID]
+    [parameters: {'firm_id_1': UUID('8848c573-e4f0-4390-bc85-0c459e680ace'), 'id_1': <function Form at 0x000001BFBD61FCC0>}]
+    (Background on this error at: https://sqlalche.me/e/21/f405)
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:57.313951+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/8ee99b9e-1b59-417e-ad23-c1561483b52c/upload-links \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/8ee99b9e-1b59-417e-ad23-c1561483b52c/upload-links "HTTP/1.1 201 Created"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:57.340253+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/public/upload/_owVZNSJwzzh8OVXaxhFneUiE8XUVct63e8OVuTlNuM/confirm-upload \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/public/upload/_owVZNSJwzzh8OVXaxhFneUiE8XUVct63e8OVuTlNuM/confirm-upload "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.ProgrammingError: (psycopg.ProgrammingError) cannot adapt type 'function' using placeholder '%s' (format: AUTO)
+E   ModuleNotFoundError: No module named 'app.models.compliance_task'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:57.485021+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/4b76612c-a0cc-43ef-81ef-f1515164aed3/upload-links \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:57.520264+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/4b76612c-a0cc-43ef-81ef-f1515164aed3/document-requests \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/4b76612c-a0cc-43ef-81ef-f1515164aed3/upload-links "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/4b76612c-a0cc-43ef-81ef-f1515164aed3/document-requests "HTTP/1.1 201 Created"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:57.543426+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/public/upload/__ObMvnpzcRpLSPKF0Slf4cKwCpi8p_sOrMuGCKt0i8 \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/public/upload/__ObMvnpzcRpLSPKF0Slf4cKwCpi8p_sOrMuGCKt0i8 "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\app\api\routes\documents.py:574: ModuleNotFoundError: No module named 'app.models.compliance_task'
+E   ModuleNotFoundError: No module named 'app.models.compliance_task'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:57.622231+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/39d2dd4d-e1ee-4eec-a9c8-f8238af1e058/upload-links \"HTTP/1.1 201 Created\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/39d2dd4d-e1ee-4eec-a9c8-f8238af1e058/upload-links "HTTP/1.1 201 Created"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:57.645720+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/public/upload/OHKhd-6WnvAbcCeoRYkWoUcCSYcMxTrpyg5hQSKsAM8 \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/public/upload/OHKhd-6WnvAbcCeoRYkWoUcCSYcMxTrpyg5hQSKsAM8 "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\app\api\routes\documents.py:574: ModuleNotFoundError: No module named 'app.models.compliance_task'
+E   AttributeError: 'int' object has no attribute 'comparator_factory'
+
+The above exception was the direct cause of the following exception:
+E   TypeError: Object 0 associated with '.type' attribute is not a TypeEngine class or object
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:57.723095+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/52cfc153-c768-4dbf-9cfe-57768a0993eb/document-requests \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:57.764741+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/eb52cfb9-5848-469c-8f83-e88ac6bc7447/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:57.808707+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/eb52cfb9-5848-469c-8f83-e88ac6bc7447/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:57.852514+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/eb52cfb9-5848-469c-8f83-e88ac6bc7447/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:57.897197+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/16e148eb-e77a-476d-bbc2-79a0e8df0344/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:57.940601+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/16e148eb-e77a-476d-bbc2-79a0e8df0344/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:57.982903+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/e6dfb0f3-05a8-4ecc-a21d-d4f4879748ac/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.032761+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/79340018-90bf-4cc4-b3f4-c7a6ab915b0e/transition \"HTTP/1.1 200 OK\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/52cfc153-c768-4dbf-9cfe-57768a0993eb/document-requests "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/eb52cfb9-5848-469c-8f83-e88ac6bc7447/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/eb52cfb9-5848-469c-8f83-e88ac6bc7447/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/eb52cfb9-5848-469c-8f83-e88ac6bc7447/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/16e148eb-e77a-476d-bbc2-79a0e8df0344/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/16e148eb-e77a-476d-bbc2-79a0e8df0344/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/e6dfb0f3-05a8-4ecc-a21d-d4f4879748ac/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/79340018-90bf-4cc4-b3f4-c7a6ab915b0e/transition "HTTP/1.1 200 OK"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:58.063727+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/missing-counts \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/missing-counts "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\sql\elements.py:1570: TypeError: Object 0 associated with '.type' attribute is not a TypeEngine class or object
+E   ModuleNotFoundError: No module named 'app.utils'
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:58.144661+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/0d3c031d-e7f4-48ea-b82a-a852bafded95/document-requests \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:58.188069+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/31c1ddad-6eb2-4703-8a82-ecad36fd3e92/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.230459+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/31c1ddad-6eb2-4703-8a82-ecad36fd3e92/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.274381+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/31c1ddad-6eb2-4703-8a82-ecad36fd3e92/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.317013+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/bb57201e-ddc5-42c9-ac7e-32aa9629c880/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.364170+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/bb57201e-ddc5-42c9-ac7e-32aa9629c880/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.408796+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/db697358-6712-4c9e-9650-fa9817653fe6/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.448838+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/129ee610-cf6b-4040-b01d-3cee23759048/transition \"HTTP/1.1 200 OK\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/0d3c031d-e7f4-48ea-b82a-a852bafded95/document-requests "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/31c1ddad-6eb2-4703-8a82-ecad36fd3e92/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/31c1ddad-6eb2-4703-8a82-ecad36fd3e92/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/31c1ddad-6eb2-4703-8a82-ecad36fd3e92/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/bb57201e-ddc5-42c9-ac7e-32aa9629c880/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/bb57201e-ddc5-42c9-ac7e-32aa9629c880/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/db697358-6712-4c9e-9650-fa9817653fe6/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/129ee610-cf6b-4040-b01d-3cee23759048/transition "HTTP/1.1 200 OK"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:58.476509+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/document-metrics \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/document-metrics "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\app\services\documents.py:587: ModuleNotFoundError: No module named 'app.utils'
+E   AttributeError: 'int' object has no attribute 'comparator_factory'
+
+The above exception was the direct cause of the following exception:
+E   TypeError: Object 0 associated with '.type' attribute is not a TypeEngine class or object
+---------------------------- Captured stderr setup ----------------------------
+{"ts": "2026-12-02T17:46:58.583254+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/9fa9bf94-d93b-42e4-988e-0c13cba11b56/document-requests \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:46:58.627443+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/077ed45f-f9ec-4688-895e-b3fb600e4d9f/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.666876+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/077ed45f-f9ec-4688-895e-b3fb600e4d9f/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.705628+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/077ed45f-f9ec-4688-895e-b3fb600e4d9f/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.747332+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/fb9a6727-10aa-4033-ac7f-0225728025cf/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.792556+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/fb9a6727-10aa-4033-ac7f-0225728025cf/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.840024+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/ca5c67bc-1ad4-40a5-a1e5-7d5a7922a1b5/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:46:58.899374+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/25c2fb73-48a0-453f-a269-0c3282bc7d98/transition \"HTTP/1.1 200 OK\""}
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/9fa9bf94-d93b-42e4-988e-0c13cba11b56/document-requests "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/077ed45f-f9ec-4688-895e-b3fb600e4d9f/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/077ed45f-f9ec-4688-895e-b3fb600e4d9f/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/077ed45f-f9ec-4688-895e-b3fb600e4d9f/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/fb9a6727-10aa-4033-ac7f-0225728025cf/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/fb9a6727-10aa-4033-ac7f-0225728025cf/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/ca5c67bc-1ad4-40a5-a1e5-7d5a7922a1b5/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/25c2fb73-48a0-453f-a269-0c3282bc7d98/transition "HTTP/1.1 200 OK"
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:46:58.938973+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/missing-counts \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/missing-counts "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\sqlalchemy\sql\elements.py:1570: TypeError: Object 0 associated with '.type' attribute is not a TypeEngine class or object
+E   assert 201 in (400, 409, 500)
+     +  where 201 = <Response [201 Created]>.status_code
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:47:00.250335+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/e56fe42a-72b3-4790-b1e4-59631a5fdd26/document-requests \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:47:00.311505+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/e56fe42a-72b3-4790-b1e4-59631a5fdd26/document-requests \"HTTP/1.1 201 Created\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/e56fe42a-72b3-4790-b1e4-59631a5fdd26/document-requests "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/e56fe42a-72b3-4790-b1e4-59631a5fdd26/document-requests "HTTP/1.1 201 Created"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:1503: assert 201 in (400, 409, 500)
+E   assert 401 == 200
+     +  where 401 = <Response [401 Unauthorized]>.status_code
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:47:00.720832+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/auth/login \"HTTP/1.1 401 Unauthorized\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:1516: assert 401 == 200
+E   Failed: DID NOT RAISE Exception
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:1572: Failed: DID NOT RAISE Exception
+E   ModuleNotFoundError: No module named 'app.models.compliance_task'
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:47:01.618328+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/c17e2922-0285-485f-b3af-6ebeb693a10c/document-requests \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:47:01.647546+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/27986f80-b00c-40ff-a927-fe386bec1b60/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:47:01.678037+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/document-requests/649da51f-2330-4061-9e1a-3ff3be1ed0d9/transition \"HTTP/1.1 200 OK\""}
+{"ts": "2026-12-02T17:47:01.704091+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/c17e2922-0285-485f-b3af-6ebeb693a10c/upload-links \"HTTP/1.1 201 Created\""}
+{"ts": "2026-12-02T17:47:01.723336+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: GET http://testserver/api/public/upload/_gYWDflfw37bTinGajqEej55xgL-6NIpw2ojHYE29VA \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/c17e2922-0285-485f-b3af-6ebeb693a10c/document-requests "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/27986f80-b00c-40ff-a927-fe386bec1b60/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/document-requests/649da51f-2330-4061-9e1a-3ff3be1ed0d9/transition "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/c17e2922-0285-485f-b3af-6ebeb693a10c/upload-links "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/public/upload/_gYWDflfw37bTinGajqEej55xgL-6NIpw2ojHYE29VA "HTTP/1.1 500 Internal Server Error"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\app\api\routes\documents.py:574: ModuleNotFoundError: No module named 'app.models.compliance_task'
+E   KeyError: 0
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:47:01.891177+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/00e078fc-4a7c-400b-a4e2-cf4be35bf01a/document-requests \"HTTP/1.1 404 Not Found\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/00e078fc-4a7c-400b-a4e2-cf4be35bf01a/document-requests "HTTP/1.1 404 Not Found"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:1929: KeyError: 0
+E   KeyError: 0
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:47:02.787699+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/2e2d9281-f53c-4d66-bd26-cecdb1220525/document-requests \"HTTP/1.1 404 Not Found\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/2e2d9281-f53c-4d66-bd26-cecdb1220525/document-requests "HTTP/1.1 404 Not Found"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:2095: KeyError: 0
+E   psycopg.errors.ForeignKeyViolation: insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+    DETAIL:  Key (firm_id, created_by_user_id)=(c46305c6-4307-4134-ac65-349d01c9af73, e3eef917-a526-41f4-b0ab-88f98b2256dd) is not present in table "users".
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+    DETAIL:  Key (firm_id, created_by_user_id)=(c46305c6-4307-4134-ac65-349d01c9af73, e3eef917-a526-41f4-b0ab-88f98b2256dd) is not present in table "users".
+    [SQL: INSERT INTO upload_links (firm_id, task_id, token_hash, expires_in_days, expires_at, created_by_user_id, revoked_at, revoked_by_user_id, last_used_at, use_count) VALUES (%(firm_id)s::UUID, %(task_id)s::UUID, %(token_hash)s::VARCHAR, %(expires_in_days)s::INTEGER, %(expires_at)s::TIMESTAMP WITH TIME ZONE, %(created_by_user_id)s::UUID, %(revoked_at)s::TIMESTAMP WITH TIME ZONE, %(revoked_by_user_id)s::UUID, %(last_used_at)s::TIMESTAMP WITH TIME ZONE, %(use_count)s::INTEGER) RETURNING upload_links.id, upload_links.created_at, upload_links.updated_at]
+    [parameters: {'firm_id': UUID('c46305c6-4307-4134-ac65-349d01c9af73'), 'task_id': UUID('6598e7de-f3a9-469c-88c3-4f413b5b259b'), 'token_hash': '07e3d796d2f770c9532658c055f42bae45a4aa692559bdcadf86dddb3620077d', 'expires_in_days': 7, 'expires_at': datetime.datetime(2026, 12, 1, 17, 47, 3, 85898, tzinfo=datetime.timezone.utc), 'created_by_user_id': UUID('e3eef917-a526-41f4-b0ab-88f98b2256dd'), 'revoked_at': None, 'revoked_by_user_id': None, 'last_used_at': None, 'use_count': 0}]
+    (Background on this error at: https://sqlalche.me/e/21/gkpj)
+C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\psycopg\cursor.py:117: sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) insert or update on table "upload_links" violates foreign key constraint "fk_upload_links_firm_id_users_created_by"
+E   AttributeError: 'Tenant' object has no attribute 'db'
+---------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-02T17:47:03.142053+00:00", "level": "INFO", "logger": "httpx", "message": "HTTP Request: POST http://testserver/api/compliance-tasks/05518c54-cc70-4b1d-8cd7-2631115f5376/upload-links \"HTTP/1.1 201 Created\""}
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/compliance-tasks/05518c54-cc70-4b1d-8cd7-2631115f5376/upload-links "HTTP/1.1 201 Created"
+C:\Users\PUNIT\Downloads\complianceping-base\complianceping\backend\tests\test_documents.py:2211: AttributeError: 'Tenant' object has no attribute 'db'
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\PUNIT\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_documents.py::TestFileUpload::test_confirm_upload_invalid_request
+FAILED tests/test_documents.py::TestFileUpload::test_direct_file_upload_not_found
+FAILED tests/test_documents.py::TestUploadLinks::test_list_upload_links - ass...
+FAILED tests/test_documents.py::TestUploadLinks::test_revoke_upload_link_cross_firm
+FAILED tests/test_documents.py::TestPublicUpload::test_get_public_upload_link
+FAILED tests/test_documents.py::TestPublicUpload::test_get_public_upload_link_expired
+FAILED tests/test_documents.py::TestPublicUpload::test_get_public_upload_link_revoked
+FAILED tests/test_documents.py::TestPublicUpload::test_get_public_upload_url_invalid_file_type
+FAILED tests/test_documents.py::TestPublicUpload::test_confirm_public_upload
+FAILED tests/test_documents.py::TestPublicUpload::test_confirm_public_upload_wrong_request
+FAILED tests/test_documents.py::TestPublicUpload::test_public_upload_link_records_use
+FAILED tests/test_documents.py::TestPublicUpload::test_public_upload_no_auth_required
+FAILED tests/test_documents.py::TestMetrics::test_get_missing_counts - TypeEr...
+FAILED tests/test_documents.py::TestMetrics::test_get_document_metrics - Modu...
+FAILED tests/test_documents.py::TestMetrics::test_metrics_cross_firm_isolation
+FAILED tests/test_documents.py::TestEdgeCases::test_document_request_position_uniqueness
+FAILED tests/test_documents.py::TestEdgeCases::test_csrf_protection_on_state_changing
+FAILED tests/test_documents.py::TestDatabaseConstraints::test_checklist_template_name_not_blank
+FAILED tests/test_documents.py::TestIntegration::test_full_document_lifecycle
+FAILED tests/test_documents.py::TestIntegration::test_multiple_firms_independent
+FAILED tests/test_documents.py::TestMutationTesting::test_cross_firm_isolation_mutation
+FAILED tests/test_documents.py::TestMutationTesting::test_expired_link_mutation
+FAILED tests/test_documents.py::TestMutationTesting::test_public_upload_wrong_task_mutation
+================= 23 failed, 108 passed, 1 warning in 17.81s ==================

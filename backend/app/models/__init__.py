@@ -9,6 +9,16 @@ from app.models.compliance import (
     ComplianceType,
     Frequency,
 )
+from app.models.document import (
+    ChecklistTemplate,
+    ChecklistTemplateItem,
+    DocumentRequest,
+    DocumentRequestEvent,
+    DocumentStatus,
+    UploadedDocument,
+    UploadedVia,
+    UploadLink,
+)
 from app.models.firm import Firm
 from app.models.task import ComplianceTask
 from app.models.user import Role, User
@@ -16,15 +26,23 @@ from app.models.user import Role, User
 __all__ = [
     "AuditLog",
     "AuthSession",
+    "ChecklistTemplate",
+    "ChecklistTemplateItem",
     "Client",
     "ClientComplianceType",
     "ClientType",
     "ComplianceSchedule",
     "ComplianceTask",
     "ComplianceType",
+    "DocumentRequest",
+    "DocumentRequestEvent",
+    "DocumentStatus",
     "Firm",
     "Frequency",
     "LoginFailure",
     "Role",
+    "UploadLink",
+    "UploadedDocument",
+    "UploadedVia",
     "User",
 ]

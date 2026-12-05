@@ -83,6 +83,11 @@ def client(db_session: Session) -> Iterator[TestClient]:
 @pytest.fixture
 def tenants(db_session: Session, client: TestClient) -> Tenants:
     """Two complete firms. Depends on `client` so the get_db override is active."""
+    import secrets
+
     from tests.tenancy import build_tenant
 
-    return Tenants(a=build_tenant(db_session, "A"), b=build_tenant(db_session, "B"))
+    suffix = secrets.token_urlsafe(8)
+    return Tenants(
+        a=build_tenant(db_session, "A", suffix, client), b=build_tenant(db_session, "B", suffix, client)
+    )

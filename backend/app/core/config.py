@@ -38,6 +38,15 @@ class Settings(BaseSettings):
     login_max_failures_per_account_ip: int = 5
     login_max_failures_per_ip: int = 30
 
+    # Storage
+    storage_driver: Literal["local", "r2"] = "local"
+    local_storage_path: Path = Path("./storage")
+    r2_account_id: str | None = None
+    r2_access_key_id: str | None = None
+    r2_secret_access_key: SecretStr | None = None
+    r2_bucket_name: str | None = None
+    r2_public_url: str | None = None
+
     @field_validator("database_url")
     @classmethod
     def _normalise_database_url(cls, value: str) -> str:
@@ -65,6 +74,13 @@ class Settings(BaseSettings):
             secret = self.secret_key.get_secret_value()
             if len(secret) < 32 or secret.lower() in _INSECURE_SECRETS:
                 raise ValueError("SECRET_KEY must be at least 32 random characters in production")
+            if self.storage_driver == "r2":
+                if not self.r2_account_id or not self.r2_access_key_id:
+                    raise ValueError("R2 credentials required in production when using R2 storage")
+                if not self.r2_secret_access_key or not self.r2_bucket_name:
+                    raise ValueError(
+                        "R2 bucket and secret required in production when using R2 storage"
+                    )
         return self
 
     @property

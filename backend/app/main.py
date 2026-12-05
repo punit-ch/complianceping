@@ -4,7 +4,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request, Response
 
 from app import __version__
-from app.api.routes import auth, clients, compliance, health, tasks, users
+from app.api.routes import auth, clients, compliance, documents, health, tasks, users
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.spa import mount_spa
@@ -53,6 +53,7 @@ def create_app(frontend_dist: Path | None = None) -> FastAPI:
     app.include_router(users.router, prefix="/api")
     app.include_router(compliance.router, prefix="/api")
     app.include_router(tasks.router, prefix="/api")
+    app.include_router(documents.router, prefix="/api")
 
     dist = frontend_dist or settings.frontend_dist_dir or DEFAULT_FRONTEND_DIST
     if (dist / "index.html").is_file():
