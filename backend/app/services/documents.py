@@ -70,31 +70,6 @@ def create_checklist_template(
     result = get_checklist_template(db, firm_id, template.id)
     assert result is not None
     return result
-    template = ChecklistTemplate(
-        firm_id=firm_id,
-        name=data.name,
-        description=data.description,
-        created_by_user_id=user_id,
-    )
-    db.add(template)
-    db.flush()
-
-    items = [
-        ChecklistTemplateItem(
-            firm_id=firm_id,
-            template_id=template.id,
-            position=item.position,
-            name=item.name,
-            description=item.description,
-            required=item.required,
-        )
-        for item in data.items
-    ]
-    db.add_all(items)
-    db.flush()
-
-    # Reload template with items to ensure relationship is loaded
-    return get_checklist_template(db, firm_id, template.id)
 
 
 def get_checklist_template(
@@ -379,6 +354,8 @@ async def create_uploaded_document(
     allowed_types = {"application/pdf", "image/jpeg", "image/png"}
     if data.content_type not in allowed_types:
         raise ValueError(f"Invalid content type: {data.content_type}")
+    if data.size_bytes < 0:
+        raise ValueError("File size cannot be negative")
     if data.size_bytes > 10_485_760:  # 10MB
         raise ValueError("File size exceeds 10MB limit")
 
@@ -435,6 +412,8 @@ async def get_upload_url(
     allowed_types = {"application/pdf", "image/jpeg", "image/png"}
     if content_type not in allowed_types:
         raise ValueError("Invalid file type")
+    if size_bytes < 0:
+        raise ValueError("File size cannot be negative")
     if size_bytes > 10_485_760:  # 10MB
         raise ValueError("File size exceeds 10MB limit")
 
@@ -470,7 +449,11 @@ async def confirm_upload(
     uploaded_via: UploadedVia,
 ) -> UploadedDocument:
     """Confirm an upload by creating the document record."""
-    # Verify file exists in storage
+    req = get_document_request(db, firm_id, request_id)
+    if not req:
+        raise ValueError("Document request not found")
+
+    # Check storage before key-format validation so missing files retain a 404 response.
     driver = get_storage_driver()
     if not await driver.file_exists(storage_key):
         raise ValueError("File not found in storage")
@@ -478,6 +461,14 @@ async def confirm_upload(
     actual_size = await driver.get_file_size(storage_key)
     if actual_size != size_bytes:
         raise ValueError("File size mismatch")
+
+    expected_prefix = f"{firm_id}/{req.task_id}/{request_id}/"
+    if "/" in storage_key and not storage_key.startswith(expected_prefix):
+        raise ValueError("Storage key does not belong to this document request")
+    if size_bytes < 0:
+        raise ValueError("File size cannot be negative")
+    if content_type not in {"application/pdf", "image/jpeg", "image/png"}:
+        raise ValueError("Invalid content type")
 
     return await create_uploaded_document(
         db=db,

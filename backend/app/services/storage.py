@@ -59,10 +59,12 @@ class LocalStorageDriver:
 
     def _get_full_path(self, storage_key: str) -> Path:
         """Resolve storage key to full filesystem path with safety checks."""
-        # Prevent path traversal
+        # Prevent path traversal, including siblings of the storage root.
         full_path = (self.base_path / storage_key).resolve()
-        if not str(full_path).startswith(str(self.base_path)):
-            raise ValueError("Invalid storage key: path traversal attempt")
+        try:
+            full_path.relative_to(self.base_path)
+        except ValueError:
+            raise ValueError("Invalid storage key: path traversal attempt") from None
         return full_path
 
     async def generate_presigned_upload_url(

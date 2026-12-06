@@ -9,6 +9,8 @@ from fastapi import (
     Depends,
     Form,
     HTTPException,
+    Request,
+    Response,
     UploadFile,
     status,
 )
@@ -51,7 +53,7 @@ from app.schemas.document import (
     UploadUrlResponse,
 )
 from app.services import documents as doc_service
-from app.services.storage import get_storage_driver
+from app.services.storage import LocalStorageDriver, get_storage_driver
 
 router = APIRouter(tags=["documents"])
 
@@ -71,6 +73,7 @@ def create_checklist_template(
 ) -> ChecklistTemplate:
     """Create a new checklist template."""
     template = doc_service.create_checklist_template(db, ctx.firm_id, ctx.user.id, data)
+    db.commit()
     return template
 
 
@@ -134,6 +137,7 @@ def update_checklist_template(
     template = doc_service.update_checklist_template(db, ctx.firm_id, template_id, data)
     if not template:
         raise HTTPException(status_code=404, detail="Checklist template not found")
+    db.commit()
     return template
 
 
@@ -147,6 +151,7 @@ def delete_checklist_template(
     deleted = doc_service.delete_checklist_template(db, ctx.firm_id, template_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Checklist template not found")
+    db.commit()
 
 
 # ===== Document Request Routes =====
@@ -180,6 +185,7 @@ def create_document_requests(
                 status_code=409, detail="Position already exists for this task"
             ) from e
         raise
+    db.commit()
     return created
 
 
@@ -264,6 +270,7 @@ def update_document_request(
     req = doc_service.update_document_request(db, ctx.firm_id, request_id, data)
     if not req:
         raise HTTPException(status_code=404, detail="Document request not found")
+    db.commit()
     return req
 
 
@@ -277,6 +284,7 @@ def delete_document_request(
     deleted = doc_service.delete_document_request(db, ctx.firm_id, request_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Document request not found")
+    db.commit()
 
 
 # ===== State Machine Routes =====
@@ -307,6 +315,7 @@ def transition_document_request(
         raise HTTPException(status_code=400, detail=str(e)) from e
     if not req:
         raise HTTPException(status_code=404, detail="Document request not found")
+    db.commit()
     return req
 
 
@@ -413,6 +422,7 @@ async def confirm_upload(
         if "not found" in str(e).lower():
             raise HTTPException(status_code=404, detail=str(e)) from e
         raise HTTPException(status_code=400, detail=str(e)) from e
+    db.commit()
     return uploaded
 
 
@@ -475,12 +485,57 @@ async def upload_file_direct(
             uploaded_by_user_id=ctx.user.id,
             uploaded_via=UploadedVia.STAFF,
         )
+        db.commit()
         return uploaded
     except ValueError as e:
         # Differentiate between not found (404) and validation errors (400)
         if "not found" in str(e).lower():
             raise HTTPException(status_code=404, detail=str(e)) from e
         raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+# ===== Local Storage Routes =====
+
+
+@router.put("/internal/storage/local/upload/{storage_key:path}")
+async def upload_to_local_storage(storage_key: str, request: Request) -> dict[str, str]:
+    """Handle uploads returned by the local storage presigned-URL implementation."""
+    content_type = request.headers.get("content-type", "")
+    if content_type not in {"application/pdf", "image/jpeg", "image/png"}:
+        raise HTTPException(status_code=400, detail="Invalid file type")
+
+    content = await request.body()
+    if len(content) > 10_485_760:
+        raise HTTPException(status_code=413, detail="File size exceeds 10MB limit")
+
+    driver = get_storage_driver()
+    if not hasattr(driver, "save_file"):
+        raise HTTPException(status_code=501, detail="Local storage is not configured")
+    try:
+        await driver.save_file(storage_key, content)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"storage_key": storage_key}
+
+
+@router.get("/internal/storage/local/download/{storage_key:path}")
+def download_from_local_storage(
+    storage_key: str,
+    ctx: CurrentUser,
+) -> Response:
+    """Download a file from private local storage for authenticated staff."""
+    driver = get_storage_driver()
+    if not isinstance(driver, LocalStorageDriver):
+        raise HTTPException(status_code=501, detail="Local storage is not configured")
+    if not storage_key.startswith(f"{ctx.firm_id}/"):
+        raise HTTPException(status_code=404, detail="File not found")
+    try:
+        full_path = driver._get_full_path(storage_key)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if not full_path.is_file():
+        raise HTTPException(status_code=404, detail="File not found")
+    return Response(content=full_path.read_bytes(), media_type="application/octet-stream")
 
 
 # ===== Upload Link Routes =====
@@ -502,6 +557,7 @@ def create_upload_link(
         link, token = doc_service.create_upload_link(db, ctx.firm_id, task_id, ctx.user.id, data)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e)) from e
+    db.commit()
 
     return UploadLinkWithToken(
         id=link.id,
@@ -550,6 +606,7 @@ def revoke_upload_link(
     link = doc_service.revoke_upload_link(db, ctx.firm_id, link_id, ctx.user.id)
     if not link:
         raise HTTPException(status_code=404, detail="Upload link not found")
+    db.commit()
     return link
 
 
@@ -575,6 +632,7 @@ def get_public_upload_link(
 
     # Record link use
     doc_service.record_upload_link_use(db, link)
+    db.commit()
 
     from sqlalchemy import select
 
@@ -662,6 +720,7 @@ async def get_public_upload_url(
 
     # Record link use
     doc_service.record_upload_link_use(db, link)
+    db.commit()
 
     return PublicUploadUrlResponse(
         upload_url=upload_url,
@@ -715,6 +774,7 @@ async def confirm_public_upload(
 
     # Record link use
     doc_service.record_upload_link_use(db, link)
+    db.commit()
 
     return uploaded
 
