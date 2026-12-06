@@ -20,6 +20,7 @@ from app.models.document import (
     UploadLink,
 )
 from app.models.firm import Firm
+from app.models.reminder import Reminder, ReminderRule, ReminderStatus
 from app.models.task import ComplianceTask
 from app.models.user import Role, User
 
@@ -40,6 +41,9 @@ __all__ = [
     "Firm",
     "Frequency",
     "LoginFailure",
+    "Reminder",
+    "ReminderRule",
+    "ReminderStatus",
     "Role",
     "UploadLink",
     "UploadedDocument",

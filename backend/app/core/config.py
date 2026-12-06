@@ -47,6 +47,19 @@ class Settings(BaseSettings):
     r2_bucket_name: str | None = None
     r2_public_url: str | None = None
 
+    # Email
+    email_provider: Literal["console", "smtp", "resend", "sendgrid", "test"] = "test"
+    email_from: str = "CompliancePing <no-reply@complianceping.local>"
+    smtp_host: str | None = None
+    smtp_port: int | None = None
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    smtp_use_tls: bool = True
+    resend_api_key: SecretStr | None = None
+    sendgrid_api_key: SecretStr | None = None
+    # Test mode: redirects all outgoing mail to this address (enabled by default when provider=test)
+    test_email_recipient: str = "test@complianceping.local"
+
     @field_validator("database_url")
     @classmethod
     def _normalise_database_url(cls, value: str) -> str:

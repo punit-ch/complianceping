@@ -1,5 +1,6 @@
 import uuid
 from datetime import date, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     CheckConstraint,
@@ -10,9 +11,14 @@ from sqlalchemy import (
     UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+
+if TYPE_CHECKING:
+    from app.models.client import Client
+    from app.models.compliance import ComplianceSchedule
+    from app.models.user import User
 
 
 class ComplianceTask(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -43,6 +49,12 @@ class ComplianceTask(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             ["firm_id", "overridden_by_user_id"],
             ["users.firm_id", "users.id"],
             name="fk_compliance_tasks_overridden_by_same_firm",
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["firm_id", "cancelled_by_user_id"],
+            ["users.firm_id", "users.id"],
+            name="fk_compliance_tasks_cancelled_by_same_firm",
             ondelete="RESTRICT",
         ),
         # No duplicate task for the same client and period, enforced by the database.
@@ -84,6 +96,62 @@ class ComplianceTask(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         UUID(as_uuid=True), nullable=True
     )
     overridden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    cancelled_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), nullable=True
+    )
+
+    # Relationships for easy access in services
+    client: Mapped["Client"] = relationship(
+        "Client",
+        foreign_keys="[ComplianceTask.firm_id, ComplianceTask.client_id]",
+        back_populates="compliance_tasks",
+        overlaps="schedule,completed_by_user,overridden_by_user,cancelled_by_user",
+        lazy="selectin",
+    )
+    schedule: Mapped["ComplianceSchedule"] = relationship(
+        "ComplianceSchedule",
+        foreign_keys="[ComplianceTask.firm_id, ComplianceTask.schedule_id]",
+        back_populates="compliance_tasks",
+        overlaps="client,completed_by_user,overridden_by_user,cancelled_by_user",
+        lazy="selectin",
+    )
+    # compliance_type accessed via schedule.compliance_type (viewonly, no direct FK)
+    assigned_user: Mapped["User"] = relationship(
+        "User",
+        secondary="clients",
+        primaryjoin=(
+            "and_(ComplianceTask.firm_id == Client.firm_id, "
+            "ComplianceTask.client_id == Client.id)"
+        ),
+        secondaryjoin=(
+            "and_(Client.firm_id == User.firm_id, "
+            "Client.assigned_user_id == User.id)"
+        ),
+        viewonly=True,
+        lazy="selectin",
+    )
+    completed_by_user: Mapped["User"] = relationship(
+        "User",
+        foreign_keys="[ComplianceTask.firm_id, ComplianceTask.completed_by_user_id]",
+        back_populates="completed_tasks",
+        overlaps="client,schedule,overridden_by_user,cancelled_by_user",
+        lazy="selectin",
+    )
+    overridden_by_user: Mapped["User"] = relationship(
+        "User",
+        foreign_keys="[ComplianceTask.firm_id, ComplianceTask.overridden_by_user_id]",
+        back_populates="overridden_tasks",
+        overlaps="client,schedule,completed_by_user,cancelled_by_user",
+        lazy="selectin",
+    )
+    cancelled_by_user: Mapped["User"] = relationship(
+        "User",
+        foreign_keys="[ComplianceTask.firm_id, ComplianceTask.cancelled_by_user_id]",
+        back_populates="cancelled_tasks",
+        overlaps="client,schedule,completed_by_user,overridden_by_user",
+        lazy="selectin",
+    )
 
 
 __all__ = ["ComplianceTask"]

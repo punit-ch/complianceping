@@ -14,7 +14,7 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 
@@ -50,3 +50,26 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
 # Case-insensitive global uniqueness: login is by email alone, so it must identify one user.
 Index("uq_users_email_lower", func.lower(User.email), unique=True)
+
+# Relationships for completed and overridden tasks
+User.completed_tasks = relationship(
+    "ComplianceTask",
+    foreign_keys="[ComplianceTask.firm_id, ComplianceTask.completed_by_user_id]",
+    back_populates="completed_by_user",
+    overlaps="client,schedule,overridden_by_user,cancelled_by_user,compliance_tasks",
+    lazy="selectin",
+)
+User.overridden_tasks = relationship(
+    "ComplianceTask",
+    foreign_keys="[ComplianceTask.firm_id, ComplianceTask.overridden_by_user_id]",
+    back_populates="overridden_by_user",
+    overlaps="client,schedule,completed_by_user,cancelled_by_user,compliance_tasks,completed_tasks",
+    lazy="selectin",
+)
+User.cancelled_tasks = relationship(
+    "ComplianceTask",
+    foreign_keys="[ComplianceTask.firm_id, ComplianceTask.cancelled_by_user_id]",
+    back_populates="cancelled_by_user",
+    overlaps="client,schedule,completed_by_user,overridden_by_user,compliance_tasks,completed_tasks,overridden_tasks",
+    lazy="selectin",
+)

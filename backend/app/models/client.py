@@ -1,6 +1,7 @@
 import uuid
 from datetime import datetime
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     CheckConstraint,
@@ -12,9 +13,13 @@ from sqlalchemy import (
     UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+
+if TYPE_CHECKING:
+    from app.models.firm import Firm
+    from app.models.task import ComplianceTask
 
 
 class ClientType(StrEnum):
@@ -63,3 +68,17 @@ class Client(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         UUID(as_uuid=True), nullable=True, index=True
     )
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    firm: Mapped["Firm"] = relationship(
+        "Firm",
+        foreign_keys=[firm_id],
+        back_populates="clients",
+        lazy="selectin",
+    )
+    compliance_tasks: Mapped[list["ComplianceTask"]] = relationship(
+        "ComplianceTask",
+        foreign_keys="[ComplianceTask.firm_id, ComplianceTask.client_id]",
+        back_populates="client",
+        overlaps="schedule,completed_by_user,overridden_by_user,cancelled_by_user,compliance_tasks",
+        lazy="selectin",
+    )

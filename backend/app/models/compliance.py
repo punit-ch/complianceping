@@ -1,6 +1,7 @@
 import uuid
 from datetime import date
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Boolean,
@@ -14,9 +15,12 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+
+if TYPE_CHECKING:
+    from app.models.task import ComplianceTask
 
 
 class Frequency(StrEnum):
@@ -51,6 +55,14 @@ class ComplianceType(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     # Sample data created by the demo seed command. Shown with a banner; never a real deadline.
     is_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+
+    # Relationship to schedules
+    schedules: Mapped[list["ComplianceSchedule"]] = relationship(
+        "ComplianceSchedule",
+        foreign_keys="[ComplianceSchedule.firm_id, ComplianceSchedule.compliance_type_id]",
+        back_populates="compliance_type",
+        lazy="selectin",
+    )
 
 
 class ComplianceSchedule(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -90,6 +102,21 @@ class ComplianceSchedule(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     # Where the due date came from (notification, circular, ...). Encourages verification.
     source_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
     is_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+
+    # Relationship to tasks
+    compliance_tasks: Mapped[list["ComplianceTask"]] = relationship(
+        "ComplianceTask",
+        foreign_keys="[ComplianceTask.firm_id, ComplianceTask.schedule_id]",
+        back_populates="schedule",
+        overlaps="client,completed_by_user,overridden_by_user,cancelled_by_user,compliance_tasks",
+        lazy="selectin",
+    )
+    compliance_type: Mapped["ComplianceType"] = relationship(
+        "ComplianceType",
+        foreign_keys="[ComplianceSchedule.firm_id, ComplianceSchedule.compliance_type_id]",
+        back_populates="schedules",
+        lazy="selectin",
+    )
 
 
 class ClientComplianceType(UUIDPrimaryKeyMixin, TimestampMixin, Base):

@@ -1,7 +1,12 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import Boolean, CheckConstraint, Integer, String, text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+
+if TYPE_CHECKING:
+    from app.models.client import Client
 
 
 class Firm(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -21,3 +26,11 @@ class Firm(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     # A task counts as "due soon" when it is due within this many days (and not yet overdue).
     due_soon_days: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("7"))
+
+    # Relationships
+    clients: Mapped[list["Client"]] = relationship(
+        "Client",
+        foreign_keys="Client.firm_id",
+        back_populates="firm",
+        lazy="selectin",
+    )
