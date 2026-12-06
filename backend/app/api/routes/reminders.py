@@ -190,7 +190,9 @@ def list_reminders(
         task = db.get(ComplianceTask, r.task_id)
         rule = db.get(ReminderRule, r.rule_id)
         # ComplianceTask accesses compliance_type via schedule.compliance_type
-        compliance_type_name = task.schedule.compliance_type.name if task and task.schedule else None
+        compliance_type_name = (
+            task.schedule.compliance_type.name if task and task.schedule else None
+        )
         items.append(
             ReminderListItem(
                 **r.__dict__,
