@@ -121,13 +121,9 @@ class ComplianceTask(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         "User",
         secondary="clients",
         primaryjoin=(
-            "and_(ComplianceTask.firm_id == Client.firm_id, "
-            "ComplianceTask.client_id == Client.id)"
+            "and_(ComplianceTask.firm_id == Client.firm_id, ComplianceTask.client_id == Client.id)"
         ),
-        secondaryjoin=(
-            "and_(Client.firm_id == User.firm_id, "
-            "Client.assigned_user_id == User.id)"
-        ),
+        secondaryjoin=("and_(Client.firm_id == User.firm_id, Client.assigned_user_id == User.id)"),
         viewonly=True,
         lazy="selectin",
     )

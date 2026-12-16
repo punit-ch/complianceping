@@ -50,30 +50,38 @@ def generate_reminders_for_schedule(
     )
 
     # Get active reminder rules for the schedule's compliance type
-    rules = db.execute(
-        select(ReminderRule).where(
-            ReminderRule.firm_id == firm_id,
-            ReminderRule.compliance_type_id == compliance_type_id_subq,
-            ReminderRule.is_active,
+    rules = (
+        db.execute(
+            select(ReminderRule).where(
+                ReminderRule.firm_id == firm_id,
+                ReminderRule.compliance_type_id == compliance_type_id_subq,
+                ReminderRule.is_active,
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
 
     if not rules:
         return 0, 0
 
     # Get all active (not completed, not cancelled) tasks for this schedule
     # Also ensure the client is not archived
-    tasks = db.execute(
-        select(ComplianceTask).where(
-            ComplianceTask.firm_id == firm_id,
-            ComplianceTask.schedule_id == schedule_id,
-            ComplianceTask.completed_at.is_(None),
-            ComplianceTask.cancelled_at.is_(None),
-            ComplianceTask.client_id.in_(
-                select(Client.id).where(Client.firm_id == firm_id, Client.archived_at.is_(None))
-            ),
+    tasks = (
+        db.execute(
+            select(ComplianceTask).where(
+                ComplianceTask.firm_id == firm_id,
+                ComplianceTask.schedule_id == schedule_id,
+                ComplianceTask.completed_at.is_(None),
+                ComplianceTask.cancelled_at.is_(None),
+                ComplianceTask.client_id.in_(
+                    select(Client.id).where(Client.firm_id == firm_id, Client.archived_at.is_(None))
+                ),
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
 
     if not tasks:
         return 0, 0
@@ -93,18 +101,20 @@ def generate_reminders_for_schedule(
             dedupe_key = _make_dedupe_key(task.id, rule.id, scheduled_date)
 
             # Use INSERT ON CONFLICT DO NOTHING for idempotent creation (REM-1)
-            scheduled_dt = datetime.combine(
-                scheduled_date, datetime.min.time()
-            ).replace(tzinfo=utcnow().tzinfo)
-            stmt = pg_insert(Reminder).values(
-                firm_id=firm_id,
-                task_id=task.id,
-                rule_id=rule.id,
-                dedupe_key=dedupe_key,
-                scheduled_for=scheduled_dt,
-                max_attempts=3,
-            ).on_conflict_do_nothing(
-                index_elements=["firm_id", "dedupe_key"]
+            scheduled_dt = datetime.combine(scheduled_date, datetime.min.time()).replace(
+                tzinfo=utcnow().tzinfo
+            )
+            stmt = (
+                pg_insert(Reminder)
+                .values(
+                    firm_id=firm_id,
+                    task_id=task.id,
+                    rule_id=rule.id,
+                    dedupe_key=dedupe_key,
+                    scheduled_for=scheduled_dt,
+                    max_attempts=3,
+                )
+                .on_conflict_do_nothing(index_elements=["firm_id", "dedupe_key"])
             )
 
             result = db.execute(stmt)
@@ -199,6 +209,7 @@ def _build_reminder_email(db: Session, task: ComplianceTask, rule: ReminderRule)
     # If no assigned user, find the firm's admin user
     if not recipient_email:
         from app.models.user import User
+
         admin_user = db.execute(
             select(User).where(User.firm_id == firm.id, User.role == "admin", User.is_active)
         ).scalar_one_or_none()
@@ -261,6 +272,7 @@ def _build_missing_docs_email(
     recipient_email = task.assigned_user.email if task.assigned_user else None
     if not recipient_email:
         from app.models.user import User
+
         admin_user = db.execute(
             select(User).where(User.firm_id == firm.id, User.role == "admin", User.is_active)
         ).scalar_one_or_none()
@@ -318,9 +330,7 @@ def send_reminder(
         )
 
     # Check if task is still active (not completed, not cancelled, client not archived)
-    if task.completed_at or task.cancelled_at or (
-        task.client and task.client.archived_at
-    ):
+    if task.completed_at or task.cancelled_at or (task.client and task.client.archived_at):
         mark_reminder_cancelled(
             db, reminder, actor_user_id, "Task completed, cancelled, or client archived"
         )
@@ -328,18 +338,21 @@ def send_reminder(
 
     # REM-7: For missing-document reminders, re-check document state at send time
     is_doc_reminder = (
-        rule.name.lower().find("document") != -1
-        or rule.name.lower().find("missing") != -1
+        rule.name.lower().find("document") != -1 or rule.name.lower().find("missing") != -1
     )
     if is_doc_reminder:
-        missing_requests = list(db.execute(
-            select(DocumentRequest).where(
-                DocumentRequest.firm_id == reminder.firm_id,
-                DocumentRequest.task_id == task.id,
-                DocumentRequest.status.in_([DocumentStatus.MISSING, DocumentStatus.REQUESTED]),
-                DocumentRequest.required,
+        missing_requests = list(
+            db.execute(
+                select(DocumentRequest).where(
+                    DocumentRequest.firm_id == reminder.firm_id,
+                    DocumentRequest.task_id == task.id,
+                    DocumentRequest.status.in_([DocumentStatus.MISSING, DocumentStatus.REQUESTED]),
+                    DocumentRequest.required,
+                )
             )
-        ).scalars().all())
+            .scalars()
+            .all()
+        )
 
         if not missing_requests:
             # Nothing missing, skip this reminder
@@ -400,8 +413,7 @@ def handle_reminder_failure(
         reminder.status = ReminderStatus.FAILED
         reminder.next_attempt_at = None
         logger.warning(
-            f"Reminder {reminder.id} marked failed after {reminder.attempts} "
-            f"attempts: {error}"
+            f"Reminder {reminder.id} marked failed after {reminder.attempts} attempts: {error}"
         )
     else:
         # Schedule retry with backoff
@@ -474,13 +486,17 @@ def cancel_reminders_for_task(
     reason: str,
 ) -> int:
     """Cancel all pending reminders for a task (REM-5)."""
-    reminders = db.execute(
-        select(Reminder).where(
-            Reminder.firm_id == firm_id,
-            Reminder.task_id == task_id,
-            Reminder.status.in_([ReminderStatus.PENDING, ReminderStatus.SENDING]),
+    reminders = (
+        db.execute(
+            select(Reminder).where(
+                Reminder.firm_id == firm_id,
+                Reminder.task_id == task_id,
+                Reminder.status.in_([ReminderStatus.PENDING, ReminderStatus.SENDING]),
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
 
     count = 0
     for reminder in reminders:
@@ -499,12 +515,16 @@ def cancel_reminders_for_client(
 ) -> int:
     """Cancel all pending reminders for a client's tasks (REM-5)."""
     # Get all task IDs for this client
-    task_ids = db.execute(
-        select(ComplianceTask.id).where(
-            ComplianceTask.firm_id == firm_id,
-            ComplianceTask.client_id == client_id,
+    task_ids = (
+        db.execute(
+            select(ComplianceTask.id).where(
+                ComplianceTask.firm_id == firm_id,
+                ComplianceTask.client_id == client_id,
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
 
     if not task_ids:
         return 0

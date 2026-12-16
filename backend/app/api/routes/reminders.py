@@ -136,11 +136,14 @@ def delete_reminder_rule(
         raise HTTPException(status_code=404, detail="Reminder rule not found")
 
     # Check if any reminders reference this rule
-    count = db.execute(
-        select(func.count(Reminder.id)).where(
-            Reminder.firm_id == ctx.firm_id, Reminder.rule_id == rule_id
-        )
-    ).scalar() or 0
+    count = (
+        db.execute(
+            select(func.count(Reminder.id)).where(
+                Reminder.firm_id == ctx.firm_id, Reminder.rule_id == rule_id
+            )
+        ).scalar()
+        or 0
+    )
 
     if count > 0:
         raise HTTPException(

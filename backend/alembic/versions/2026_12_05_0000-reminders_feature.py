@@ -25,9 +25,21 @@ def upgrade() -> None:
     # Create reminder_rules table
     op.create_table(
         "reminder_rules",
-        sa.Column("id", UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column(
+            "id", UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False
+        ),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
         sa.Column("firm_id", UUID(as_uuid=True), nullable=False),
         sa.Column("compliance_type_id", UUID(as_uuid=True), nullable=False),
         sa.Column("name", sa.String(200), nullable=False),
@@ -54,14 +66,28 @@ def upgrade() -> None:
         ),
     )
     op.create_index("ix_reminder_rules_firm_id", "reminder_rules", ["firm_id"])
-    op.create_index("ix_reminder_rules_compliance_type_id", "reminder_rules", ["compliance_type_id"])
+    op.create_index(
+        "ix_reminder_rules_compliance_type_id", "reminder_rules", ["compliance_type_id"]
+    )
 
     # Create reminders table
     op.create_table(
         "reminders",
-        sa.Column("id", UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column(
+            "id", UUID(as_uuid=True), server_default=sa.text("gen_random_uuid()"), nullable=False
+        ),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
         sa.Column("firm_id", UUID(as_uuid=True), nullable=False),
         sa.Column("task_id", UUID(as_uuid=True), nullable=False),
         sa.Column("rule_id", UUID(as_uuid=True), nullable=False),
@@ -69,7 +95,15 @@ def upgrade() -> None:
         sa.Column("scheduled_for", sa.DateTime(timezone=True), nullable=False),
         sa.Column(
             "status",
-            sa.Enum("pending", "sending", "sent", "failed", "cancelled", name="reminder_status", native_enum=False),
+            sa.Enum(
+                "pending",
+                "sending",
+                "sent",
+                "failed",
+                "cancelled",
+                name="reminder_status",
+                native_enum=False,
+            ),
             server_default="pending",
             nullable=False,
         ),

@@ -48,28 +48,18 @@ class ReminderRule(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             "name IS NOT NULL AND length(btrim(name)) >= 1",
             name="ck_reminder_rule_name_not_blank",
         ),
-        CheckConstraint(
-            "days_before_due >= 0", name="ck_reminder_rule_days_before_due_nonneg"
-        ),
+        CheckConstraint("days_before_due >= 0", name="ck_reminder_rule_days_before_due_nonneg"),
     )
 
-    firm_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), nullable=False, index=True
-    )
+    firm_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
     compliance_type_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), nullable=False, index=True
     )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    days_before_due: Mapped[int] = mapped_column(
-        server_default=text("0"), nullable=False
-    )
-    is_active: Mapped[bool] = mapped_column(
-        server_default=text("true"), nullable=False
-    )
-    email_template_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), nullable=True
-    )
+    days_before_due: Mapped[int] = mapped_column(server_default=text("0"), nullable=False)
+    is_active: Mapped[bool] = mapped_column(server_default=text("true"), nullable=False)
+    email_template_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
 
 
 class Reminder(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -103,15 +93,9 @@ class Reminder(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         Index("ix_reminders_status_scheduled_for", "status", "scheduled_for"),
     )
 
-    firm_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), nullable=False, index=True
-    )
-    task_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), nullable=False, index=True
-    )
-    rule_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), nullable=False, index=True
-    )
+    firm_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
+    task_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
+    rule_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
     dedupe_key: Mapped[str] = mapped_column(String(100), nullable=False)
     scheduled_for: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, index=True
@@ -123,19 +107,13 @@ class Reminder(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     attempts: Mapped[int] = mapped_column(server_default=text("0"), nullable=False)
     max_attempts: Mapped[int] = mapped_column(server_default=text("3"), nullable=False)
-    next_attempt_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
-    sent_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_sent_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), nullable=True
     )
-    cancelled_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     cancelled_by_user_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), nullable=True
     )

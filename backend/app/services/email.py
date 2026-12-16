@@ -52,13 +52,9 @@ class TestEmailProvider(EmailProvider):
             to=self.test_recipient,
             subject=f"[TEST for {message.to}] {message.subject}",
             html_body=(
-                f"<p><strong>Original recipient:</strong> {message.to}</p>"
-                f"<hr>{message.html_body}"
+                f"<p><strong>Original recipient:</strong> {message.to}</p><hr>{message.html_body}"
             ),
-            text_body=(
-                f"Original recipient: {message.to}\n"
-                f"---\n{message.text_body or ''}"
-            ),
+            text_body=(f"Original recipient: {message.to}\n---\n{message.text_body or ''}"),
         )
         logger.info(f"Test mode: redirecting email for {message.to} to {self.test_recipient}")
         return self.underlying.send(test_message)
